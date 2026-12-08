@@ -3,112 +3,134 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Giới Thiệu Dự Án - FINSTART Food</title>
+    <title>Trang chủ | LumiFood</title>
+    
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/home.css">
+    <link rel="stylesheet" href="assets/css/site-layout.css">
+    <script src="assets/js/cart.js" defer></script>
+    <link rel="stylesheet" href="assets/css/site-extras.css">
+    <script src="assets/js/auth.js" defer></script>
+    <script src="assets/js/support-chat.js" defer></script>
+    <script src="assets/js/site-extras.js" defer></script>
+    <link rel="stylesheet" href="assets/css/home-banner.css">
+    <script src="assets/js/home-banner.js" defer></script>
 </head>
-<body>
+<body class="site-layout-page home-page">
 
-    <header>
-        <div class="logo">
-            <h1>FINSTART Food</h1>
-        </div>
-        <nav>
-            <ul>
-                <li><a href="../index.html">Trang chủ</a></li>
-                <li><a href="pages/contact.html">Thực đơn</a></li>
+    <header class="site-header" data-header-promotion>
+    <div class="site-header-inner">
+        <a class="site-brand" href="index.html" aria-label="LumiFood – Trang chủ"><span class="site-brand-name">Lumi<span class="site-brand-accent">Food</span></span></a>
+        <nav class="site-navigation" id="site-navigation" aria-label="Điều hướng chính">
+            <ul class="site-nav-list">
+                <li><a href="index.html" aria-current="page">Trang chủ</a></li>
+                <li data-category-menu><a href="pages/products.html">Thực đơn</a></li>
                 <li><a href="pages/calculator.html">Tính ngân sách</a></li>
-                <li><a href="pages/contact.html">Đặt hàng</a></li>
-                <li><a href="pages/about.html" class="active" aria-current="page">Giới thiệu</a></li>
+                <li><a href="pages/about.html">Giới thiệu</a></li>
+                <li><a href="pages/contact.html">Liên hệ</a></li>
+                <li><a href="pages/chinh-sach.html">Chính sách</a></li>
             </ul>
         </nav>
-    </header>
+        <div class="site-header-actions">
+            <a class="site-account" href="pages/login.html" data-site-account><span class="site-account-icon" aria-hidden="true"></span><span class="site-account-name">Đăng ký/Đăng nhập</span></a>
+            <a class="site-cart" href="pages/giohang.html"><span class="site-cart-icon" aria-hidden="true"></span><span class="site-cart-label">Giỏ hàng</span><span class="site-cart-count" data-cart-count>0</span></a>
+            <button class="site-menu-button" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Mở menu" hidden><span aria-hidden="true"></span></button>
+        </div>
+    </div>
+</header>
 
     <main>
-        <!-- Giới Thiệu Dự Án -->
-        <section class="about-intro">
-            <h2>Giới Thiệu Dự Án FINSTART Food</h2>
-            <p><strong>FINSTART Food</strong> là bài tập lớn thuộc học phần <strong>Thiết kế Web (IS19A)</strong> tại Học viện Ngân hàng. Dự án ra đời với mục tiêu giúp sinh viên giải quyết "nỗi đau" chi tiêu vỡ quỹ ăn uống và phí giao hàng cao thông qua giải pháp công nghệ Front-End thông minh.</p>
+        <section class="home-hero" aria-labelledby="home-title">
+            <div>
+                <p class="home-eyebrow">Chào mừng đến với LumiFood</p>
+                <h1 id="home-title">Ăn no<br>Không lo đói ví.</h1>
+                <p class="home-intro">Từ cơm, bún phở đến đồ uống và ăn vặt, LumiFood mang đến những lựa chọn ngon miệng với giá phù hợp cho sinh viên.</p>
+                <div class="home-actions">
+                    <a href="pages/products.html" class="btn btn-red">Xem thực đơn</a>
+                    <a href="pages/about.html" class="btn btn-outline">Về LumiFood</a>
+                </div>
+            </div>
+            <img src="assets/images/com-tam.jpg" alt="Cơm tấm sườn bì chả tại LumiFood" width="540" height="320">
         </section>
 
-        <!-- Nghiên Cứu Người Dùng (03 Persona) -->
-        <section class="personas-section">
-            <h2>Hồ Sơ Chân Dung Người Dùng (Personas)</h2>
-            
-            <article class="persona-card">
-                <h3>Persona 1: Nguyễn Văn An (20 tuổi) - Sinh viên Năm 2 BAV</h3>
-                <p><strong>Nhu cầu:</strong> Cần công cụ quản lý quỹ tiền ăn để không bị vỡ quỹ vào giữa tháng.</p>
-                <p><strong>Giải pháp:</strong> Công cụ tính hạn mức bữa ăn cá nhân & Cảnh báo chi tiêu vượt ngưỡng (US01, US05).</p>
-            </article>
-
-            <article class="persona-card">
-                <h3>Persona 2: Trần Thị Bình (18 tuổi) - Tân Sinh Viên</h3>
-                <p><strong>Nhu cầu:</strong> Tìm kiếm các quán ăn ngon - bổ - rẻ gần trường và theo dõi trạng thái giao hàng.</p>
-                <p><strong>Giải pháp:</strong> Thực đơn lọc món theo giá và Tiến trình đơn hàng realtime (US02, US08).</p>
-            </article>
-
-            <article class="persona-card">
-                <h3>Persona 3: Lê Hoàng Cường (21 tuổi) - Trưởng Nhóm Phòng Trọ</h3>
-                <p><strong>Nhu cầu:</strong> Gom đơn đặt cơm/trà sữa chung để giảm phí ship và chia tiền minh bạch.</p>
-                <p><strong>Giải pháp:</strong> Công cụ tính chia tiền bill và tiền ship đơn nhóm (US06).</p>
-            </article>
-        </section>
-
-        <!-- Bảng Phân Công Nhiệm Vụ 5 Thành Viên -->
-        <section class="team-section">
-            <h2>Danh Sách Thành Viên & Bảng Phân Công Kỹ Thuật</h2>
-            <table border="1">
-                <thead>
-                    <tr>
-                        <th scope="col">STT</th>
-                        <th scope="col">Họ và Tên</th>
-                        <th scope="col">Mã Sinh Viên</th>
-                        <th scope="col">Vai trò</th>
-                        <th scope="col">Phụ trách kỹ thuật chính</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>[Họ và tên 1]</td>
-                        <td>[MSV01]</td>
-                        <td>Lead Front-End</td>
-                        <td>Quản lý Git, Deploy, `index.html`, `main.css`</td>
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td>[Họ và tên 2]</td>
-                        <td>[MSV02]</td>
-                        <td>Dev Data & Menu</td>
-                        <td>`products.html`, `<product-detail></product-details>.html`, `products.json`, `main.js`</td>
-                    </tr>
-                    <tr>
-                        <td>3</td>
-                        <td>[Họ và tên 3]</td>
-                        <td>[MSV03]</td>
-                        <td>Dev Form & Checkout</td>
-                        <td>`contact.html`, Modal QR, Validation `validation.js`</td>
-                    </tr>
-                    <tr>
-                        <td>4</td>
-                        <td>[Họ và tên 4]</td>
-                        <td>[MSV04]</td>
-                        <td>Dev Logic Chi Tiêu</td>
-                        <td>`calculator.html`, Chia ship nhóm, `calculator.js`</td>
-                    </tr>
-                    <tr>
-                        <td>5</td>
-                        <td>[Họ và tên 5]</td>
-                        <td>[MSV05]</td>
-                        <td>UI/UX & Document</td>
-                        <td>`about.html`, Wireframe, Report PDF, `AI_USAGE.md`</td>
-                    </tr>
-                </tbody>
-            </table>
+        <section aria-labelledby="featured-title">
+            <div class="home-section-heading">
+                <h2 id="featured-title">Món ăn nổi bật</h2>
+                <a href="pages/products.html">Xem tất cả món →</a>
+            </div>
+            <div class="home-dishes">
+                <article class="home-dish">
+                    <img src="assets/images/com-tam.jpg" alt="Cơm Tấm Sườn Bì Chả" loading="lazy" width="340" height="180">
+                    <div class="home-dish-info">
+                        <h3>Cơm Tấm Sườn Bì Chả</h3>
+                        <p>Cơm tấm cùng sườn nướng, bì và chả hấp.</p>
+                        <p class="price">45.000 VNĐ</p>
+                        <a href="pages/product_detail.html?id=com-tam" class="btn">Xem món</a>
+                    </div>
+                </article>
+                <article class="home-dish">
+                    <img src="assets/images/pho-bo.jpg" alt="Phở Bò Tái" loading="lazy" width="340" height="180">
+                    <div class="home-dish-info">
+                        <h3>Phở Bò Tái</h3>
+                        <p>Nước dùng thơm, bánh phở mềm và thịt bò tái.</p>
+                        <p class="price">40.000 VNĐ</p>
+                        <a href="pages/product_detail.html?id=pho-bo" class="btn">Xem món</a>
+                    </div>
+                </article>
+                <article class="home-dish">
+                    <img src="assets/images/tra-sua.jpg" alt="Trà Sữa Trân Châu Đen" loading="lazy" width="340" height="180">
+                    <div class="home-dish-info">
+                        <h3>Trà Sữa Trân Châu Đen</h3>
+                        <p>Trà sữa thơm béo, trân châu đen dai mềm.</p>
+                        <p class="price">25.000 VNĐ</p>
+                        <a href="pages/product_detail.html?id=tra-sua" class="btn">Xem món</a>
+                    </div>
+                </article>
+            </div>
         </section>
     </main>
 
-    <footer>
-        <p>&copy; 2026 FINSTART Food. All rights reserved.</p>
-    </footer>
+<footer class="site-footer">
+    <div class="footer-content">
+        <div>
+            <h3><a class="site-brand" href="index.html" aria-label="LumiFood – Trang chủ"><span class="site-brand-name">Lumi<span class="site-brand-accent">Food</span></span></a></h3>
+            <p>
+                LumiFood mang đến những món ăn ngon,
+                đa dạng và phù hợp với nhu cầu của
+                học sinh, sinh viên và người trẻ.
+            </p>
+        </div>
 
+        <div>
+            <h3>Danh mục</h3>
+            <ul>
+                <li>Cơm</li>
+                <li>Bún / Phở / Mì</li>
+                <li>Đồ uống</li>
+                <li>Ăn vặt</li>
+            </ul>
+        </div>
+
+        <div>
+            <h3>Hỗ trợ khách hàng</h3>
+            <ul>
+                <li><a href="pages/chinh-sach.html#giao-hang">Chính sách giao hàng</a></li>
+                <li><a href="pages/chinh-sach.html#hoan-tien">Hủy và hoàn tiền</a></li>
+                <li><a href="pages/chinh-sach.html#bao-mat">Bảo mật thông tin</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3>Liên hệ</h3>
+            <ul>
+                <li>0963554772</li>
+                <li><a href="pages/contact.html">Liên hệ LumiFood</a></li>
+                <li>Chùa Bộc, Hà Nội, Việt Nam</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="copyright">© 2026 LumiFood. All rights reserved.</div>
+</footer>
 </body>
 </html>

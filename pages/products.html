@@ -5,32 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Thực đơn | LumiFood</title>
+    
 
     <link rel="stylesheet" href="../assets/css/main.css">
     <script src="../assets/js/products.js" defer></script>
+    <script src="../assets/js/cart.js" defer></script>
+    <link rel="stylesheet" href="../assets/css/site-layout.css">
+    <link rel="stylesheet" href="../assets/css/site-extras.css">
+    <script src="../assets/js/auth.js" defer></script>
+    <script src="../assets/js/support-chat.js" defer></script>
+    <script src="../assets/js/site-extras.js" defer></script>
+    <link rel="stylesheet" href="../assets/css/favorites.css">
+    <script src="../assets/js/favorites.js" defer></script>
 </head>
 
-<body class="products-page">
+<body class="site-layout-page products-page">
 
-<!-- ================= HEADER ================= -->
-
-<header>
-    <div class="logo">
-        <h1><a href="../index.html">LumiFood</a></h1>
+<header class="site-header" data-header-promotion>
+    <div class="site-header-inner">
+        <a class="site-brand" href="../index.html" aria-label="LumiFood – Trang chủ"><span class="site-brand-name">Lumi<span class="site-brand-accent">Food</span></span></a>
+        <nav class="site-navigation" id="site-navigation" aria-label="Điều hướng chính">
+            <ul class="site-nav-list">
+                <li><a href="../index.html">Trang chủ</a></li>
+                <li data-category-menu><a href="products.html" aria-current="page">Thực đơn</a></li>
+                <li><a href="calculator.html">Tính ngân sách</a></li>
+                <li><a href="about.html">Giới thiệu</a></li>
+                <li><a href="contact.html">Liên hệ</a></li>
+                <li><a href="chinh-sach.html">Chính sách</a></li>
+            </ul>
+        </nav>
+        <div class="site-header-actions">
+            <a class="site-account" href="login.html" data-site-account><span class="site-account-icon" aria-hidden="true"></span><span class="site-account-name">Đăng ký/Đăng nhập</span></a>
+            <a class="site-cart" href="giohang.html"><span class="site-cart-icon" aria-hidden="true"></span><span class="site-cart-label">Giỏ hàng</span><span class="site-cart-count" data-cart-count>0</span></a>
+            <button class="site-menu-button" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Mở menu" hidden><span aria-hidden="true"></span></button>
+        </div>
     </div>
-    <nav aria-label="Điều hướng chính">
-        <ul>
-            <li><a href="../index.html">Trang chủ</a></li>
-            <li><a href="products.html" class="active" aria-current="page">Thực đơn</a></li>
-            <li><a href="calculator.html">Tính ngân sách</a></li>
-            <li><a href="contact.html">Đặt hàng</a></li>
-            <li><a href="about.html">Giới thiệu</a></li>
-        </ul>
-    </nav>
 </header>
 
 
-<!-- ================= HERO ================= -->
 
 <section class="products-hero">
 
@@ -53,12 +65,10 @@
 </section>
 
 
-<!-- ================= MAIN ================= -->
 
 <main class="container">
 
 
-    <!-- SEARCH -->
 
     <section class="filter-box box">
 
@@ -100,7 +110,6 @@
     </section>
 
 
-    <!-- CATEGORY MENU -->
 
     <div class="category-menu">
 
@@ -114,12 +123,18 @@
 
     </div>
 
+    <div class="menu-budget-filter" id="menu-budget-filter" hidden>
+        <span>Hạn mức mỗi bữa <strong id="menu-budget-limit"></strong></span>
+        <button class="btn btn-outline" type="button" id="clear-menu-budget">Bỏ lọc ngân sách</button>
+    </div>
     <p id="menu-results" role="status" aria-live="polite"></p>
+    <section id="menu-sorted" aria-labelledby="menu-sorted-title" hidden>
+        <h2 id="menu-sorted-title">Tất cả danh mục</h2>
+        <div class="product-grid"></div>
+    </section>
 
 
-    <!-- ================================================= -->
-    <!-- CƠM -->
-    <!-- ================================================= -->
+
 
     <section class="menu-category" id="com">
 
@@ -711,7 +726,7 @@
             </article>
 
 
-            <article class="product-card dish-card">
+            <article class="product-card dish-card" data-requires-choice>
                 <div class="product-image dish-img">
                     <img src="../assets/images/combo-suon.jpg" alt="Combo Cơm Sườn">
                 </div>
@@ -724,7 +739,7 @@
 
                     <div class="product-bottom">
                         <span class="price">58.000 VNĐ</span>
-                        <a href="product_detail.html?id=combo-suon" class="detail-button btn">Chi tiết</a>
+                        <a href="product_detail.html?id=combo-suon" class="detail-button btn btn-red">Chọn đồ uống</a>
                     </div>
                 </div>
             </article>
@@ -749,7 +764,7 @@
             </article>
 
 
-            <article class="product-card dish-card">
+            <article class="product-card dish-card" data-requires-choice>
                 <div class="product-image dish-img">
                     <span class="badge tag tag-ok">Mới</span>
                     <img src="../assets/images/combo-mi.jpg" alt="Combo Mì Cay">
@@ -763,7 +778,7 @@
 
                     <div class="product-bottom">
                         <span class="price">60.000 VNĐ</span>
-                        <a href="product_detail.html?id=combo-mi" class="detail-button btn">Chi tiết</a>
+                        <a href="product_detail.html?id=combo-mi" class="detail-button btn btn-red">Chọn đồ uống</a>
                     </div>
                 </div>
             </article>
@@ -897,13 +912,10 @@
 
 <!-- ================= FOOTER ================= -->
 
-<footer>
-
+<footer class="site-footer">
     <div class="footer-content">
-
         <div>
-            <h3>LumiFood</h3>
-
+            <h3><a class="site-brand" href="../index.html" aria-label="LumiFood – Trang chủ"><span class="site-brand-name">Lumi<span class="site-brand-accent">Food</span></span></a></h3>
             <p>
                 LumiFood mang đến những món ăn ngon,
                 đa dạng và phù hợp với nhu cầu của
@@ -911,10 +923,8 @@
             </p>
         </div>
 
-
         <div>
             <h3>Danh mục</h3>
-
             <ul>
                 <li>Cơm</li>
                 <li>Bún / Phở / Mì</li>
@@ -923,25 +933,39 @@
             </ul>
         </div>
 
-
         <div>
-            <h3>Liên hệ</h3>
-
+            <h3>Hỗ trợ khách hàng</h3>
             <ul>
-                <li>📞 0963554772</li>
-                <li><a href="contact.html">Liên hệ LumiFood</a></li>
-                <li>📍 Chùa Bộc, Hà Nội, Việt Nam</li>
+                <li><a href="chinh-sach.html#giao-hang">Chính sách giao hàng</a></li>
+                <li><a href="chinh-sach.html#hoan-tien">Hủy và hoàn tiền</a></li>
+                <li><a href="chinh-sach.html#bao-mat">Bảo mật thông tin</a></li>
             </ul>
         </div>
 
+        <div>
+            <h3>Liên hệ</h3>
+            <ul>
+                <li>0963554772</li>
+                <li><a href="contact.html">Liên hệ LumiFood</a></li>
+                <li>Chùa Bộc, Hà Nội, Việt Nam</li>
+            </ul>
+        </div>
     </div>
 
-
-    <div class="copyright">
-        © 2026 LumiFood. All rights reserved.
-    </div>
-
+    <div class="copyright">© 2026 LumiFood. All rights reserved.</div>
 </footer>
+
+<a class="menu-cart-bar" href="giohang.html" data-menu-cart hidden>
+    <span class="menu-cart-icon" aria-hidden="true">🛒</span>
+    <span class="menu-cart-label">
+        <strong>Xem giỏ hàng</strong>
+        <span><span data-cart-count>0</span> món</span>
+    </span>
+    <span class="menu-cart-subtotal">
+        <span>Tạm tính</span>
+        <strong data-menu-cart-subtotal>0đ</strong>
+    </span>
+</a>
 
 </body>
 </html>

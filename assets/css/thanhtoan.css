@@ -1,4 +1,3 @@
-2.css
 * {
     box-sizing: border-box;
     margin: 0;
@@ -18,6 +17,18 @@ body {
     max-width: 1200px;
     margin: 30px auto;
     padding: 0 16px;
+}
+
+.checkout-page [hidden],
+.cart-page [hidden] { display: none !important; }
+.checkout-title { margin-bottom: 1.25rem; }
+.checkout-back { margin-bottom: 0.65rem; }
+.cart-page .cart-title { margin-bottom: 12px; }
+.cart-page .cart-intro { margin-bottom: 24px; color: #5b6f6c; }
+.cart-page .checkout-items-list { max-height: none; }
+.cart-page .checkout-container { grid-template-columns: 1.5fr 1fr; }
+@media (max-width: 768px) {
+    .cart-page .checkout-container { grid-template-columns: 1fr; }
 }
 
 
@@ -197,6 +208,21 @@ body {
 
 
 /* Phần mã giảm giá */
+.checkout-voucher {
+    margin-bottom: 1rem;
+    padding: 0.9rem;
+    border: 1px solid #f0d8c1;
+    border-radius: 0.8rem;
+    background: #fff8ee;
+}
+
+.checkout-voucher label {
+    display: block;
+    margin-bottom: 0.45rem;
+    font-weight: 700;
+    color: var(--ink, #3a1f03);
+}
+
 .voucher-input-group {
     display: flex;
     gap: 10px;
@@ -205,39 +231,59 @@ body {
 
 .voucher-input-group input {
     flex: 1;
-    padding: 11px 14px;
+    min-width: 0;
+    padding: 11px 10px;
     border: 1px solid #ddd;
     border-radius: 10px;
-    font-size: 14px;
-    outline: none;
+    font-size: 1rem;
+}
+
+.voucher-input-group input[aria-invalid="true"] {
+    border-color: #a82016;
 }
 
 
 .voucher-input-group button {
-    padding: 0 20px;
-    background-color: #111;
+    padding: 0 0.65rem;
+    background-color: #a82016;
     color: #fff;
     border: none;
     border-radius: 10px;
     font-weight: 700;
-    font-size: 13px;
+    font-size: 0.875rem;
+    white-space: nowrap;
     cursor: pointer;
     transition: 0.2s;
 }
 
 
-.voucher-input-group button:hover {
-    background-color: #e06d82;
+.voucher-input-group button:hover:enabled {
+    background-color: #841911;
 }
 
+.voucher-input-group button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
 
-/* Style cho dòng thông báo mã giảm giá */
+#removeVoucherBtn {
+    background: #f4dfce;
+    color: #6c301f;
+}
+
+#removeVoucherBtn:hover {
+    background: #eed0b9;
+}
+
 .voucher-message {
-    font-size: 13px;
-    margin-top: 8px;
-    font-weight: 500;
+    margin: 0;
+    font-size: 0.875rem;
+    color: #68412e;
 }
 
+.voucher-message:not(:empty) { margin-top: 0.5rem; }
+.voucher-message[data-state="success"] { color: #236344; }
+.voucher-message[data-state="error"] { color: #a82016; }
 
 .promo-alert {
     background: #eef3ff;
@@ -279,7 +325,17 @@ body {
 
 .item-info-cool {
     flex: 1;
+    min-width: 0;
 }
+
+.cart-item-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; align-items: center; }
+.cart-item-controls input { width: 70px; padding: 6px; border: 1px solid #ddd; border-radius: 6px; }
+.cart-edit { padding: 6px 10px; border-radius: 6px; background: #fff0e1; color: #8d2b1d; font-size: 0.875rem; font-weight: 600; text-decoration: none; }
+.cart-edit:hover { background: #ffe0c3; text-decoration: underline; }
+.cart-remove { background: transparent; color: #c4271d; border: 0; cursor: pointer; padding: 6px; }
+.btn-place-order-coolmate:disabled { opacity: 0.5; cursor: not-allowed; }
+.checkout-item-card { flex-wrap: wrap; }
+.checkout-wrapper h2 { line-height: 1.4; }
 
 
 .item-info-cool h4 {
@@ -317,6 +373,8 @@ body {
     font-size: 14px;
     color: #555;
 }
+
+.discount-row { color: #236344; }
 
 
 .summary-line {
@@ -395,7 +453,7 @@ body {
 }
 
 
-.btn-place-order-coolmate:hover {
+.btn-place-order-coolmate:hover:enabled {
     background-color: #e06d82;
 }
 
@@ -462,6 +520,8 @@ body {
 
 
 @media (max-width: 768px) {
+    .form-row-2 { flex-direction: column; }
+    .btn-place-order-coolmate { padding: 14px 20px; }
     .checkout-container {
         grid-template-columns: 1fr;
     }

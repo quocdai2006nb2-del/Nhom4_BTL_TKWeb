@@ -1,0 +1,178 @@
+.support-chat {
+    --support-inset: clamp(0.75rem, 2.5vw, 1.5rem);
+    --support-bottom: calc(var(--support-inset) + env(safe-area-inset-bottom, 0px));
+    --support-red: #a82016;
+    --support-ink: #3a2318;
+    position: fixed;
+    z-index: 70;
+    inset-inline-end: var(--support-inset);
+    bottom: var(--support-bottom);
+    color: var(--support-ink);
+    font: 400 0.9375rem/1.45 'Be Vietnam Pro', system-ui, sans-serif;
+    text-align: start;
+}
+
+.cart-page .support-chat,
+.checkout-page .support-chat { --support-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px)); }
+
+.support-chat *, .support-chat *::before, .support-chat *::after { box-sizing: border-box; }
+.support-chat [hidden] { display: none !important; }
+.support-chat :where(button, input) { font: inherit; }
+.support-chat button { cursor: pointer; }
+.support-chat :focus-visible { outline: 2px solid #801d16; outline-offset: 2px; }
+
+.support-chat-launcher {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 3rem;
+    padding: 0.65rem 1rem;
+    border: 1px solid #ffcc9b;
+    border-radius: 1.75rem;
+    background: var(--support-red);
+    color: #fff8eb;
+    box-shadow: 0 5px 18px #4f1b1440;
+    font-weight: 700;
+}
+
+.support-chat-launcher:hover, .support-chat-form button:hover { background: #861910; }
+.support-chat-icon {
+    position: relative;
+    width: 1.15rem;
+    height: 0.9rem;
+    border: 1.5px solid currentColor;
+    border-radius: 0.35rem;
+}
+.support-chat-icon::after {
+    position: absolute;
+    bottom: -0.2rem;
+    left: 0.22rem;
+    width: 0.3rem;
+    height: 0.3rem;
+    transform: rotate(-45deg);
+    border-bottom: 1.5px solid currentColor;
+    border-left: 1.5px solid currentColor;
+    background: var(--support-red);
+    content: '';
+}
+.support-chat-launcher:hover .support-chat-icon::after { background: #861910; }
+
+.support-chat-panel {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.65rem);
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    width: min(23rem, calc(100vw - var(--support-inset) - var(--support-inset)));
+    height: min(32rem, calc(100vh - var(--support-bottom) - 4.5rem));
+    height: min(32rem, calc(100dvh - var(--support-bottom) - 4.5rem));
+    overflow: hidden;
+    border: 1px solid #f0cfb4;
+    border-radius: 1rem;
+    background: #fffdfa;
+    box-shadow: 0 14px 42px #401a163d;
+}
+
+.support-chat-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.85rem;
+    background: linear-gradient(110deg, #a82016, #841b14);
+    color: #fff3df;
+}
+.support-chat-header h2 { margin: 0 0 0.15rem; color: #fff; font-size: 1rem; font-weight: 800; }
+.support-chat-header h2:focus { outline: none; }
+.support-chat-header p { margin: 0; font-size: 0.875rem; }
+.support-chat-avatar { display: block; border: 1px solid #ffba76; border-radius: 0.65rem; }
+.support-chat-close {
+    width: 2.55rem;
+    height: 2.55rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #ffffff24;
+    color: #fff;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+.support-chat-close:hover { background: #ffffff40; }
+.support-chat-close:focus-visible { outline-color: #fff; }
+
+.support-chat-log {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.85rem;
+    background: #fff7ee;
+}
+.support-chat-log:focus-visible { outline-offset: -2px; }
+.support-chat-message {
+    max-width: 92%;
+    padding: 0.6rem 0.75rem;
+    border-radius: 0.8rem;
+    overflow-wrap: anywhere;
+}
+.support-chat-message p { margin: 0; }
+.support-chat-message-bot {
+    align-self: flex-start;
+    border: 1px solid #f0ddc9;
+    border-bottom-left-radius: 0.25rem;
+    background: #fffdfa;
+}
+.support-chat-message-customer {
+    align-self: flex-end;
+    border-bottom-right-radius: 0.25rem;
+    background: #9a1d15;
+    color: #fff;
+}
+.support-chat-links { display: flex; flex-wrap: wrap; gap: 0.35rem 0.65rem; margin-top: 0.55rem; }
+.support-chat-links a { color: #8d2118; text-decoration: underline; text-underline-offset: 0.15em; font-weight: 600; }
+
+.support-chat-topics { display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0.65rem 0.75rem 0.35rem; }
+.support-chat-topics button {
+    min-height: 2rem;
+    padding: 0.3rem 0.55rem;
+    border: 1px solid #e8c4ab;
+    border-radius: 1rem;
+    background: #fff2e3;
+    color: #7c261d;
+    font-size: 0.875rem;
+}
+.support-chat-topics button:hover { background: #ffe2c8; }
+.support-chat-form { display: flex; gap: 0.4rem; margin: 0; padding: 0.5rem 0.75rem 0.75rem; }
+.support-chat-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.6rem 0.65rem;
+    border: 1px solid #d8b19a;
+    border-radius: 0.65rem;
+    background: #fff;
+    color: var(--support-ink);
+    font-size: 1rem;
+}
+.support-chat-form button {
+    padding: 0.55rem 0.8rem;
+    border: 0;
+    border-radius: 0.65rem;
+    background: var(--support-red);
+    color: #fff;
+    font-weight: 700;
+}
+.support-chat-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (max-width: 47rem) {
+    .products-page:has(.menu-cart-bar:not([hidden])) .support-chat {
+        --support-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    }
+}

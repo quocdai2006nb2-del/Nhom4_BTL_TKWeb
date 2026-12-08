@@ -1,683 +1,187 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tính ngân sách - LUMIFood</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            background: #fffaf5;
-            color: #333;
-        }
-
-        /* HEADER */
-        header {
-            background: #f58220;
-            padding: 18px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .logo {
-            color: white;
-            font-size: 27px;
-            font-weight: bold;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 25px;
-            font-weight: bold;
-        }
-
-        nav a:hover,
-        nav a.active {
-            text-decoration: underline;
-        }
-
-        /* MAIN */
-        .container {
-            width: 85%;
-            max-width: 1100px;
-            margin: 35px auto;
-        }
-
-        .page-title {
-            text-align: center;
-            color: #e87516;
-            margin-bottom: 12px;
-            font-size: 30px;
-        }
-
-        .description {
-            text-align: center;
-            color: #666;
-            margin-bottom: 30px;
-        }
-
-        .section {
-            background: white;
-            padding: 28px;
-            margin-bottom: 30px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
-        }
-
-        .section h2 {
-            color: #e87516;
-            margin-bottom: 22px;
-            border-bottom: 2px solid #ffe0c2;
-            padding-bottom: 12px;
-        }
-
-        .form-group {
-            margin-bottom: 18px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
-        }
-
-        input {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 7px;
-            font-size: 15px;
-        }
-
-        input:focus {
-            outline: none;
-            border-color: #f58220;
-        }
-
-        button {
-            background: #f58220;
-            color: white;
-            border: none;
-            padding: 12px 22px;
-            border-radius: 7px;
-            cursor: pointer;
-            font-size: 15px;
-            font-weight: bold;
-        }
-
-        button:hover {
-            background: #d9670d;
-        }
-
-        .result {
-            background: #fff3e7;
-            padding: 18px;
-            border-radius: 8px;
-            margin-top: 20px;
-            line-height: 1.8;
-            display: none;
-        }
-
-        .result strong {
-            color: #e87516;
-        }
-
-        .progress-container {
-            background: #eee;
-            height: 18px;
-            border-radius: 20px;
-            overflow: hidden;
-            margin-top: 10px;
-        }
-
-        .progress-bar {
-            background: #f58220;
-            height: 100%;
-            width: 0%;
-            transition: width 0.4s;
-        }
-
-        .hint {
-            color: #777;
-            font-size: 13px;
-            margin-top: 7px;
-        }
-
-        /* BILL */
-        .member {
-            display: grid;
-            grid-template-columns: 1fr 1fr auto;
-            gap: 12px;
-            align-items: end;
-            margin-bottom: 15px;
-        }
-
-        .remove-btn {
-            background: #dc3545;
-            padding: 12px 15px;
-        }
-
-        .remove-btn:hover {
-            background: #b02a37;
-        }
-
-        .bill-result {
-            margin-top: 20px;
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 15px;
-            background: white;
-        }
-
-        th, td {
-            border: 1px solid #ddd;
-            padding: 12px;
-            text-align: center;
-        }
-
-        th {
-            background: #f58220;
-            color: white;
-        }
-
-        .total {
-            color: #e87516;
-            font-size: 19px;
-            font-weight: bold;
-            margin-top: 18px;
-        }
-
-        .button-group {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-top: 15px;
-        }
-
-        footer {
-            background: #f58220;
-            color: white;
-            text-align: center;
-            padding: 20px;
-            margin-top: 40px;
-        }
-
-        @media (max-width: 650px) {
-            header {
-                gap: 15px;
-            }
-
-            nav a {
-                display: inline-block;
-                margin: 5px 10px 5px 0;
-            }
-
-            .container {
-                width: 92%;
-            }
-
-            .section {
-                padding: 18px;
-            }
-
-            .member {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    <title>Tính ngân sách | LumiFood</title>
+    
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/site-layout.css">
+    <link rel="stylesheet" href="../assets/css/calculator.css">
+    <script src="../assets/js/cart.js" defer></script>
+    <script src="../assets/js/budget-bridge.js" defer></script>
+    <script src="../assets/js/calculator.js" defer></script>
+    <link rel="stylesheet" href="../assets/css/site-extras.css">
+    <script src="../assets/js/auth.js" defer></script>
+    <script src="../assets/js/support-chat.js" defer></script>
+    <script src="../assets/js/site-extras.js" defer></script>
 </head>
-
-<body>
-
-    <!-- HEADER -->
-    <header>
-        <div class="logo">LUMIFood</div>
-
-        <nav>
-            <a href="../index.html">Trang chủ</a>
-            <a href="products.html">Món ăn</a>
-            <a href="about.html">Giới thiệu</a>
-            <a href="calculator.html" class="active">Ngân sách</a>
-            <a href="contact.html">Liên hệ</a>
+<body class="site-layout-page calculator-page">
+    <header class="site-header" data-header-promotion>
+    <div class="site-header-inner">
+        <a class="site-brand" href="../index.html" aria-label="LumiFood – Trang chủ"><span class="site-brand-name">Lumi<span class="site-brand-accent">Food</span></span></a>
+        <nav class="site-navigation" id="site-navigation" aria-label="Điều hướng chính">
+            <ul class="site-nav-list">
+                <li><a href="../index.html">Trang chủ</a></li>
+                <li data-category-menu><a href="products.html">Thực đơn</a></li>
+                <li><a href="calculator.html" aria-current="page">Tính ngân sách</a></li>
+                <li><a href="about.html">Giới thiệu</a></li>
+                <li><a href="contact.html">Liên hệ</a></li>
+                <li><a href="chinh-sach.html">Chính sách</a></li>
+            </ul>
         </nav>
-    </header>
+        <div class="site-header-actions">
+            <a class="site-account" href="login.html" data-site-account><span class="site-account-icon" aria-hidden="true"></span><span class="site-account-name">Đăng ký/Đăng nhập</span></a>
+            <a class="site-cart" href="giohang.html"><span class="site-cart-icon" aria-hidden="true"></span><span class="site-cart-label">Giỏ hàng</span><span class="site-cart-count" data-cart-count>0</span></a>
+            <button class="site-menu-button" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Mở menu" hidden><span aria-hidden="true"></span></button>
+        </div>
+    </div>
+</header>
 
-    <!-- MAIN -->
-    <main class="container">
+    <main class="calculator-container">
+        <h1 class="calculator-title">QUẢN LÝ NGÂN SÁCH ĂN UỐNG</h1>
+        <p class="calculator-description">Theo dõi chi tiêu cá nhân và chia tiền ăn uống cùng bạn bè dễ dàng.</p>
 
-        <h1 class="page-title">QUẢN LÝ NGÂN SÁCH ĂN UỐNG</h1>
-        <p class="description">
-            Theo dõi chi tiêu cá nhân và chia tiền ăn uống cùng bạn bè dễ dàng.
-        </p>
-
-        <!-- PHẦN 1: HẠN MỨC TIỀN ĂN -->
-        <section class="section">
-
-            <h2>1. Tính hạn mức tiền ăn cá nhân</h2>
-
-            <div class="form-group">
-                <label for="initialBudget">Ngân sách ban đầu (VNĐ)</label>
-                <input type="number" id="initialBudget"
-                       placeholder="Nhập ngân sách ban đầu">
-            </div>
-
-            <div class="form-group">
-                <label for="currentBudget">Số tiền còn lại (VNĐ)</label>
-                <input type="number" id="currentBudget"
-                       placeholder="Nhập số tiền còn lại">
-            </div>
-
-            <div class="form-group">
-                <label for="daysLeft">Số ngày còn lại</label>
-                <input type="number" id="daysLeft"
-                       placeholder="Nhập số ngày">
-            </div>
-
-            <div class="form-group">
-                <label for="mealsPerDay">Số bữa ăn mỗi ngày</label>
-                <input type="number" id="mealsPerDay"
-                       placeholder="Ví dụ: 3">
-            </div>
-
-            <button onclick="calculateBudget()">Tính hạn mức</button>
-
-            <div class="result" id="budgetResult">
-                <p>Hạn mức tối đa mỗi bữa:
-                    <strong id="mealLimit"></strong>
-                </p>
-
-                <p>Số tiền còn lại:
-                    <strong id="remainingMoney"></strong>
-                </p>
-
+        <section class="calculator-section" aria-labelledby="budgetHeading">
+            <h2 id="budgetHeading">1. Tính hạn mức tiền ăn cá nhân</h2>
+            <form id="budgetForm" novalidate>
+                <div class="calc-form-group">
+                    <label for="initialBudget">Ngân sách ban đầu (VNĐ)</label>
+                    <input type="number" id="initialBudget" placeholder="Nhập ngân sách ban đầu" min="1" step="1" required>
+                </div>
+                <div class="calc-form-group">
+                    <label for="currentBudget">Số tiền còn lại (VNĐ)</label>
+                    <input type="number" id="currentBudget" placeholder="Nhập số tiền còn lại" min="0" step="1" required>
+                </div>
+                <div class="calc-form-group">
+                    <label for="daysLeft">Số ngày còn lại</label>
+                    <input type="number" id="daysLeft" placeholder="Nhập số ngày" min="1" step="1" required>
+                </div>
+                <div class="calc-form-group">
+                    <label for="mealsPerDay">Số bữa ăn mỗi ngày</label>
+                    <input type="number" id="mealsPerDay" placeholder="Ví dụ: 3" min="1" step="1" required>
+                </div>
+                <button class="calc-btn" type="submit">Tính hạn mức</button>
+            </form>
+            <p id="budgetMessage" class="calc-msg" role="status" aria-live="polite" hidden></p>
+            <div class="calc-result" id="budgetResult" hidden>
+                <p>Hạn mức tối đa mỗi bữa: <strong id="mealLimit"></strong></p>
+                <p>Số tiền còn lại: <strong id="remainingMoney"></strong></p>
                 <p>Tiến độ sử dụng ngân sách:</p>
-
-                <div class="progress-container">
+                <div class="progress-container" role="progressbar" aria-label="Ngân sách đã sử dụng" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
                     <div class="progress-bar" id="progressBar"></div>
                 </div>
-
                 <p id="progressText"></p>
-
-                <div class="button-group">
-                    <button onclick="saveBudget()">Lưu ngân sách</button>
-                    <button onclick="goToMenu()">Gợi ý thực đơn hôm nay</button>
+                <div class="calc-button-group">
+                    <button class="calc-btn" type="button" id="saveBudgetBtn">Lưu ngân sách</button>
+                    <a class="calc-btn calc-link-btn" id="budgetMenuLink" href="products.html">Gợi ý thực đơn hôm nay</a>
                 </div>
             </div>
-
         </section>
 
-        <!-- PHẦN 2: CHIA BILL NHÓM -->
-        <section class="section">
-
-            <h2>2. Công cụ chia tiền bill nhóm</h2>
-
-            <p style="margin-bottom: 18px;">
-                Nhập số tiền món ăn của từng người, phí vận chuyển và voucher
-                để tính số tiền mỗi người cần thanh toán.
-            </p>
-
+        <section class="calculator-section" aria-labelledby="billHeading">
+            <h2 id="billHeading">2. Công cụ chia tiền bill nhóm</h2>
+            <p class="calc-intro">Nhập tiền món ăn của từng người, phí vận chuyển và voucher để tính số tiền mỗi người cần thanh toán.</p>
             <div id="memberList">
-
-                <div class="member">
-                    <div class="form-group">
-                        <label>Tên thành viên</label>
-                        <input type="text" class="member-name"
-                               placeholder="Tên người 1">
+                <div class="member-row">
+                    <div class="calc-form-group">
+                        <label for="memberName1">Tên thành viên 1</label>
+                        <input type="text" id="memberName1" class="member-name" placeholder="Tên người 1">
                     </div>
-
-                    <div class="form-group">
-                        <label>Tiền món ăn (VNĐ)</label>
-                        <input type="number" class="member-price"
-                               placeholder="Nhập số tiền" min="0">
+                    <div class="calc-form-group">
+                        <label for="memberPrice1">Tiền món ăn (VNĐ)</label>
+                        <input type="number" id="memberPrice1" class="member-price" placeholder="Nhập số tiền" min="0" step="1">
                     </div>
-
-                    <button class="remove-btn"
-                            onclick="removeMember(this)">Xóa</button>
+                    <button type="button" class="calc-btn remove-member-btn">Xóa</button>
                 </div>
-
-                <div class="member">
-                    <div class="form-group">
-                        <label>Tên thành viên</label>
-                        <input type="text" class="member-name"
-                               placeholder="Tên người 2">
+                <div class="member-row">
+                    <div class="calc-form-group">
+                        <label for="memberName2">Tên thành viên 2</label>
+                        <input type="text" id="memberName2" class="member-name" placeholder="Tên người 2">
                     </div>
-
-                    <div class="form-group">
-                        <label>Tiền món ăn (VNĐ)</label>
-                        <input type="number" class="member-price"
-                               placeholder="Nhập số tiền" min="0">
+                    <div class="calc-form-group">
+                        <label for="memberPrice2">Tiền món ăn (VNĐ)</label>
+                        <input type="number" id="memberPrice2" class="member-price" placeholder="Nhập số tiền" min="0" step="1">
                     </div>
-
-                    <button class="remove-btn"
-                            onclick="removeMember(this)">Xóa</button>
+                    <button type="button" class="calc-btn remove-member-btn">Xóa</button>
                 </div>
-
             </div>
-
-            <button onclick="addMember()">+ Thêm thành viên</button>
-
-            <hr style="margin: 25px 0; border: 1px solid #eee;">
-
-            <div class="form-group">
+            <div class="calc-button-group">
+                <button type="button" class="calc-btn" id="addMemberBtn">+ Thêm thành viên</button>
+            </div>
+            <div class="calc-form-group">
                 <label for="shippingFee">Phí vận chuyển (VNĐ)</label>
-                <input type="number" id="shippingFee"
-                       placeholder="Nhập phí ship" min="0" value="0">
+                <input type="number" id="shippingFee" min="0" step="1" value="0">
             </div>
-
-            <div class="form-group">
+            <div class="calc-form-group">
                 <label for="voucher">Giảm giá voucher (VNĐ)</label>
-                <input type="number" id="voucher"
-                       placeholder="Nhập số tiền giảm" min="0" value="0">
+                <input type="number" id="voucher" min="0" step="1" value="0">
             </div>
-
-            <button onclick="calculateBill()">Tính tiền bill</button>
-
-            <div class="bill-result" id="billResult" style="display:none;">
-
-                <h3>Kết quả chia tiền</h3>
-
+            <button type="button" class="calc-btn" id="calculateBillBtn">Tính tiền mỗi người</button>
+            <p id="billMessage" class="calc-msg" role="status" aria-live="polite" hidden></p>
+            <div id="billResult" class="bill-result" hidden>
                 <table>
-                    <thead>
-                        <tr>
-                            <th>Thành viên</th>
-                            <th>Tiền món ăn</th>
-                            <th>Phí ship</th>
-                            <th>Giảm giá</th>
-                            <th>Tổng phải trả</th>
-                        </tr>
-                    </thead>
-
+                    <thead><tr><th>Thành viên</th><th>Tiền món</th><th>Phí ship</th><th>Giảm giá</th><th>Phải trả</th></tr></thead>
                     <tbody id="billTable"></tbody>
                 </table>
-
-                <p class="total" id="totalBill"></p>
-
-                <button onclick="copyBill()" style="margin-top:15px;">
-                    Sao chép kết quả
-                </button>
-
+                <p id="totalBill" class="calc-total"></p>
+                <button type="button" class="calc-btn" id="copyBillBtn">Sao chép kết quả</button>
             </div>
-
         </section>
-
     </main>
+    <footer class="site-footer">
 
-    <footer>
-        <p>© 2026 LUMIFood - Đồng hành cùng bữa ăn của bạn</p>
-    </footer>
+    <div class="footer-content">
 
-    <script>
+        <div>
+            <h3><a class="site-brand" href="../index.html" aria-label="LumiFood – Trang chủ"><span class="site-brand-name">Lumi<span class="site-brand-accent">Food</span></span></a></h3>
 
-        // TÍNH HẠN MỨC TIỀN ĂN CÁ NHÂN
+            <p>
+                LumiFood mang đến những món ăn ngon,
+                đa dạng và phù hợp với nhu cầu của
+                học sinh, sinh viên và người trẻ.
+            </p>
+        </div>
 
-        function calculateBudget() {
 
-            let initial = Number(document.getElementById("initialBudget").value);
-            let current = Number(document.getElementById("currentBudget").value);
-            let days = Number(document.getElementById("daysLeft").value);
-            let meals = Number(document.getElementById("mealsPerDay").value);
+        <div>
+            <h3>Danh mục</h3>
 
-            if (initial <= 0 || current < 0 || current > initial ||
-                days <= 0 || meals <= 0 ||
-                !Number.isFinite(initial) || !Number.isFinite(current) ||
-                !Number.isInteger(days) || !Number.isInteger(meals)) {
+            <ul>
+                <li>Cơm</li>
+                <li>Bún / Phở / Mì</li>
+                <li>Đồ uống</li>
+                <li>Ăn vặt</li>
+            </ul>
+        </div>
 
-                alert("Vui lòng nhập số liệu hợp lệ!");
-                return;
-            }
 
-            let limit = Math.floor(current / (days * meals));
-            let percent = ((initial - current) / initial) * 100;
+        <div>
+            <h3>Hỗ trợ khách hàng</h3>
+            <ul>
+                <li><a href="chinh-sach.html#giao-hang">Chính sách giao hàng</a></li>
+                <li><a href="chinh-sach.html#hoan-tien">Hủy và hoàn tiền</a></li>
+                <li><a href="chinh-sach.html#bao-mat">Bảo mật thông tin</a></li>
+            </ul>
+        </div>
 
-            document.getElementById("mealLimit").innerText =
-                limit.toLocaleString("vi-VN") + " VNĐ";
+        <div>
+            <h3>Liên hệ</h3>
 
-            document.getElementById("remainingMoney").innerText =
-                current.toLocaleString("vi-VN") + " VNĐ";
+            <ul>
+                <li>0963554772</li>
+                <li><a href="contact.html">Liên hệ LumiFood</a></li>
+                <li>Chùa Bộc, Hà Nội, Việt Nam</li>
+            </ul>
+        </div>
 
-            document.getElementById("progressBar").style.width =
-                percent + "%";
+    </div>
 
-            document.getElementById("progressText").innerText =
-                "Bạn đã sử dụng " + percent.toFixed(1) +
-                "% ngân sách ban đầu.";
 
-            document.getElementById("budgetResult").style.display = "block";
-        }
+    <div class="copyright">
+        © 2026 LumiFood. All rights reserved.
+    </div>
 
-        // LƯU NGÂN SÁCH VÀO LOCAL STORAGE
-
-        function saveBudget() {
-
-            let initial = Number(document.getElementById("initialBudget").value);
-            let current = Number(document.getElementById("currentBudget").value);
-            let days = Number(document.getElementById("daysLeft").value);
-            let meals = Number(document.getElementById("mealsPerDay").value);
-
-            if (initial <= 0 || current < 0 || current > initial ||
-                days <= 0 || meals <= 0) {
-                alert("Vui lòng nhập và tính ngân sách hợp lệ trước khi lưu!");
-                return;
-            }
-
-            let limit = Math.floor(current / (days * meals));
-
-            localStorage.setItem("lumifood_max_per_meal", limit);
-            localStorage.setItem("lumifood_current_budget", current);
-            localStorage.setItem("lumifood_days_left", days);
-            localStorage.setItem("lumifood_meals_per_day", meals);
-
-            alert("Đã lưu ngân sách thành công!");
-        }
-
-        // CHUYỂN ĐẾN TRANG MÓN ĂN
-
-        function goToMenu() {
-            window.location.href = "products.html";
-        }
-
-
-        // THÊM THÀNH VIÊN
-
-        function addMember() {
-
-            let memberList = document.getElementById("memberList");
-
-            let member = document.createElement("div");
-
-            member.className = "member";
-
-            member.innerHTML = `
-                <div class="form-group">
-                    <label>Tên thành viên</label>
-                    <input type="text" class="member-name"
-                           placeholder="Tên thành viên">
-                </div>
-
-                <div class="form-group">
-                    <label>Tiền món ăn (VNĐ)</label>
-                    <input type="number" class="member-price"
-                           placeholder="Nhập số tiền" min="0">
-                </div>
-
-                <button class="remove-btn"
-                        onclick="removeMember(this)">Xóa</button>
-            `;
-
-            memberList.appendChild(member);
-        }
-
-        // XÓA THÀNH VIÊN
-
-        function removeMember(button) {
-
-            let members = document.querySelectorAll(".member");
-
-            if (members.length <= 1) {
-                alert("Phải có ít nhất một thành viên!");
-                return;
-            }
-
-            button.parentElement.remove();
-        }
-
-        // TÍNH TIỀN BILL NHÓM
-
-        function calculateBill() {
-
-            let names = document.querySelectorAll(".member-name");
-            let prices = document.querySelectorAll(".member-price");
-
-            let shipping = Number(document.getElementById("shippingFee").value);
-            let voucher = Number(document.getElementById("voucher").value);
-
-            if (shipping < 0 || voucher < 0 ||
-                !Number.isFinite(shipping) || !Number.isFinite(voucher)) {
-                alert("Phí ship và voucher không được âm!");
-                return;
-            }
-
-            let members = [];
-            let totalItems = 0;
-
-            for (let i = 0; i < names.length; i++) {
-
-                let name = names[i].value.trim();
-                let price = Number(prices[i].value);
-
-                if (!name || prices[i].value === "" ||
-                    !Number.isFinite(price) || price < 0) {
-                    alert("Vui lòng nhập đầy đủ tên và tiền món ăn hợp lệ!");
-                    return;
-                }
-
-                members.push({
-                    name: name,
-                    price: price
-                });
-
-                totalItems += price;
-            }
-
-            let totalBeforeDiscount = totalItems + shipping;
-
-            if (voucher > totalBeforeDiscount) {
-                alert("Voucher không được lớn hơn tổng hóa đơn!");
-                return;
-            }
-
-            let totalAfterDiscount = totalBeforeDiscount - voucher;
-
-            // Phân bổ phí ship và voucher theo tỷ trọng tiền món ăn.
-            // Nếu tất cả tiền món ăn bằng 0 thì chia đều.
-
-            let weights = members.map(member =>
-                totalItems > 0 ? member.price / totalItems : 1 / members.length
-            );
-
-            let exactShares = weights.map(weight =>
-                totalAfterDiscount * weight
-            );
-
-            let allocations = exactShares.map(value => Math.floor(value));
-
-            let remainder = totalAfterDiscount -
-                allocations.reduce((sum, value) => sum + value, 0);
-
-            let order = exactShares.map((value, index) => ({
-                index: index,
-                fraction: value - Math.floor(value)
-            }));
-
-            order.sort((a, b) => b.fraction - a.fraction);
-
-            for (let i = 0; i < remainder; i++) {
-                allocations[order[i].index]++;
-            }
-
-            let table = document.getElementById("billTable");
-            table.innerHTML = "";
-
-            members.forEach((member, index) => {
-
-                let amount = allocations[index];
-
-                let shippingShare = shipping * weights[index];
-                let voucherShare = voucher * weights[index];
-
-                let row = `
-                    <tr>
-                        <td>${escapeHTML(member.name)}</td>
-                        <td>${member.price.toLocaleString("vi-VN")} VNĐ</td>
-                        <td>${Math.round(shippingShare).toLocaleString("vi-VN")} VNĐ</td>
-                        <td>${Math.round(voucherShare).toLocaleString("vi-VN")} VNĐ</td>
-                        <td><strong>${amount.toLocaleString("vi-VN")} VNĐ</strong></td>
-                    </tr>
-                `;
-
-                table.innerHTML += row;
-            });
-
-            document.getElementById("totalBill").innerText =
-                "Tổng hóa đơn: " +
-                totalAfterDiscount.toLocaleString("vi-VN") + " VNĐ";
-
-            document.getElementById("billResult").style.display = "block";
-        }
-
-        // HIỂN THỊ TÊN AN TOÀN TRONG BẢNG
-
-        function escapeHTML(value) {
-            return value.replace(/[&<>"']/g, function(char) {
-                return {
-                    "&": "&amp;",
-                    "<": "&lt;",
-                    ">": "&gt;",
-                    '"': "&quot;",
-                    "'": "&#39;"
-                }[char];
-            });
-        }
-
-        // SAO CHÉP KẾT QUẢ
-
-        function copyBill() {
-
-            let rows = document.querySelectorAll("#billTable tr");
-
-            let result = "KẾT QUẢ CHIA TIỀN LUMIFOOD\n";
-
-            rows.forEach(row => {
-                let cells = row.querySelectorAll("td");
-
-                result +=
-                    cells[0].innerText + ": " +
-                    cells[4].innerText + "\n";
-            });
-
-            result += document.getElementById("totalBill").innerText;
-
-            navigator.clipboard.writeText(result)
-                .then(() => alert("Đã sao chép kết quả!"))
-                .catch(() => alert("Không thể sao chép tự động trên trình duyệt này."));
-        }
-
-    </script>
-
+</footer>
 </body>
 </html>

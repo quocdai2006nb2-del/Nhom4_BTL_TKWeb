@@ -1,0 +1,15 @@
+.budget-notice {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border: 1px solid var(--line, #d8ddd9);
+    border-radius: 6px;
+    background: var(--paper, #fffdf9);
+    color: var(--ink, #3a1f03);
+    line-height: 1.5;
+    font-size: 0.92rem;
+}
+.budget-notice[data-status="warning"] {
+    border-color: var(--red, #c4271d);
+    border-left-width: 4px;
+}
+.budget-notice[hidden] { display: none; }

@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cơm Tấm Sinh Viên - Hệ Thống Đặt Món & Quản Lý Ngân Sách</title>
+    <title>Cơm Tấm Sinh Viên - Hệ Thống Đặt Món LumiFood</title>
+    <link rel="icon" type="image/png" href="assets/images/lumifood-logo.png">
 
     <!-- BOOTSTRAP 4 CSS & FONTAWESOME CDN -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
@@ -55,8 +56,6 @@
         .card-product img { border-top-left-radius: var(--border-radius); border-top-right-radius: var(--border-radius); height: 180px; object-fit: cover; }
 
         .price-badge { background-color: var(--primary-color); color: white; font-weight: bold; padding: 4px 10px; border-radius: 20px; font-size: 0.9rem; }
-        .warning-tag { background-color: #dc3545; color: white; font-size: 0.75rem; font-weight: bold; padding: 2px 8px; border-radius: 4px; display: inline-block; }
-        .success-tag { background-color: #28a745; color: white; font-size: 0.75rem; font-weight: bold; padding: 2px 8px; border-radius: 4px; display: inline-block; }
 
         /* Order Tracking Timeline (US08) */
         .track-step { position: relative; padding-left: 45px; margin-bottom: 25px; }
@@ -72,14 +71,50 @@
         .page-view { animation: fadeIn 0.35s ease-in-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     </style>
+    <link rel="stylesheet" href="assets/css/site-layout.css">
+    <script src="assets/js/cart.js" defer></script>
+<script src="assets/js/auth.js" defer></script>
+<script src="assets/js/support-chat.js" defer></script>
+<script src="assets/js/site-extras.js" defer></script>
 </head>
-<body>
+<body class="site-layout-page">
 
     <!-- HEADER & NAVIGATION -->
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <header class="site-header">
+    <div class="site-header-inner">
+        <a class="site-brand" href="index.html" aria-label="LumiFood – Trang chủ"><span class="site-brand-name">Lumi<span class="site-brand-accent">Food</span></span></a>
+        <nav class="site-navigation" id="site-navigation" aria-label="Điều hướng chính">
+            <ul class="site-nav-list">
+                <li><a href="index.html">Trang chủ</a></li>
+                <li data-category-menu><a href="pages/products.html">Thực đơn</a></li>
+                <li><a href="pages/calculator.html">Tính ngân sách</a></li>
+                <li><a href="pages/about.html">Giới thiệu</a></li>
+                <li><a href="pages/contact.html">Liên hệ</a></li>
+                <li><a href="pages/chinh-sach.html">Chính sách</a></li>
+            </ul>
+        </nav>
+        <div class="site-header-actions">
+            <a class="site-account" href="pages/login.html" data-site-account><span class="site-account-icon" aria-hidden="true"></span><span class="site-account-name">Đăng nhập</span></a>
+            <a class="site-cart" href="pages/giohang.html"><span class="site-cart-icon" aria-hidden="true"></span><span class="site-cart-label">Giỏ hàng</span><span class="site-cart-count" data-cart-count>0</span></a>
+            <button class="site-menu-button" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Mở menu" hidden><span aria-hidden="true"></span></button>
+        </div>
+    </div>
+</header>
+<div class="demo-overview">
+        <div class="container mt-2">
+            <nav aria-label="Breadcrumb">
+                <ol class="breadcrumb bg-transparent p-0 small mb-2">
+                    <li class="breadcrumb-item"><a href="#" class="js-nav-link" data-target="#page-home">Trang chủ</a></li>
+                    <li class="breadcrumb-item active" id="breadcrumb-current">Trang chủ</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <main id="main-content" class="my-3 flex-grow-1">
+<nav aria-label="Chức năng bản demo" class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
             <div class="container">
-                <a class="navbar-brand js-nav-link" data-target="#page-home" href="#"><i class="fas fa-utensils mr-2"></i>Cơm Tấm Sinh Viên</a>
+                <a class="navbar-brand js-nav-link site-brand" data-target="#page-home" href="#">Cơm Tấm Sinh Viên</a>
                 <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainNav">
                     <span class="navbar-toggler-icon"></span>
                 </button>
@@ -88,7 +123,6 @@
                     <ul class="navbar-nav ml-auto align-items-lg-center">
                         <li class="nav-item active"><a class="nav-link js-nav-link" data-target="#page-home">Trang chủ</a></li>
                         <li class="nav-item"><a class="nav-link js-nav-link" data-target="#page-menu">Thực đơn</a></li>
-                        <li class="nav-item"><a class="nav-link js-nav-link" data-target="#page-calculator">Tính ngân sách (US01)</a></li>
                         <li class="nav-item"><a class="nav-link js-nav-link" data-target="#page-tracking">Theo dõi đơn (US08)</a></li>
                         <li class="nav-item ml-lg-2 mt-2 mt-lg-0">
                             <button class="btn btn-outline-danger font-weight-bold js-nav-link" data-target="#page-cart">
@@ -100,46 +134,17 @@
                 </div>
             </div>
         </nav>
-
-        <!-- THANH CẢNH BÁO NGÂN SÁCH TỔNG QUAN (US01 & US05) -->
-        <div class="bg-dark text-white py-2">
-            <div class="container d-flex justify-content-between align-items-center small">
-                <div>
-                    <i class="fas fa-wallet text-warning mr-1"></i> Quỹ ăn còn lại tháng này: 
-                    <strong id="global-monthly-budget" class="text-warning">3.000.000 VNĐ</strong>
-                </div>
-                <div>
-                    <i class="fas fa-bullseye text-info mr-1"></i> Hạn mức Bữa ăn khuyến nghị: 
-                    <strong id="global-meal-limit" class="text-info">50.000 VNĐ</strong>
-                </div>
-            </div>
-        </div>
-
-        <div class="container mt-2">
-            <nav aria-label="Breadcrumb">
-                <ol class="breadcrumb bg-transparent p-0 small mb-2">
-                    <li class="breadcrumb-item"><a href="#" class="js-nav-link" data-target="#page-home">Trang chủ</a></li>
-                    <li class="breadcrumb-item active" id="breadcrumb-current">Trang chủ</li>
-                </ol>
-            </nav>
-        </div>
-    </header>
-
-    <main id="main-content" class="my-3 flex-grow-1">
         <div class="container">
 
             <!-- ================= TRANG 1: TRANG CHỦ ================= -->
             <div id="page-home" class="page-view">
                 <section class="hero-banner text-center mb-4">
                     <div class="container">
-                        <h1 class="display-4 font-weight-bold">Bữa Ăn Ngon - Chuẩn Ngân Sách</h1>
-                        <p class="lead">Tự động gợi ý thực đơn phù hợp túi tiền sinh viên - Không lo thiếu tiền cuối tháng!</p>
+                        <h1 class="display-4 font-weight-bold">Bữa Ăn Ngon - Đặt Món Dễ Dàng</h1>
+                        <p class="lead">Khám phá món ăn yêu thích, thêm vào giỏ và đặt hàng thuận tiện!</p>
                         <div class="mt-4">
                             <button class="btn btn-warning btn-lg font-weight-bold text-dark mr-2 js-nav-link" data-target="#page-menu">
                                 <i class="fas fa-utensils mr-2"></i>Chọn Thực Đơn Hôm Nay
-                            </button>
-                            <button class="btn btn-outline-light btn-lg font-weight-bold js-nav-link" data-target="#page-calculator">
-                                <i class="fas fa-calculator mr-2"></i>Nhập Ngân Sách Tháng
                             </button>
                         </div>
                     </div>
@@ -151,7 +156,7 @@
                 </section>
             </div>
 
-            <!-- ================= TRANG 2: THỰC ĐƠN & GỢI Ý THÔNG MINH (US01 & US05) ================= -->
+            <!-- ================= TRANG 2: THỰC ĐƠN ================= -->
             <div id="page-menu" class="page-view d-none">
                 <div class="row">
                     <div class="col-lg-8">
@@ -160,7 +165,7 @@
                                 <h2 class="h3 font-weight-bold text-dark mb-0"><i class="fas fa-list-alt text-danger mr-2"></i>Danh Sách Món Ăn</h2>
                             </div>
 
-                            <!-- Bộ Lọc Nâng Cao + US01 Nút Thực Đơn Hôm Nay -->
+                            <!-- Tìm kiếm và lọc danh mục -->
                             <div class="card p-3 mb-4 bg-white shadow-sm">
                                 <div class="form-row align-items-center">
                                     <div class="form-group col-md-4 mb-2">
@@ -175,12 +180,6 @@
                                             <option value="nuoc">Nước Uống</option>
                                         </select>
                                     </div>
-                                    <div class="form-group col-md-5 mb-2 text-right">
-                                        <!-- US01: Bật Lọc Thực Đơn Hôm Nay theo Hạn Mức -->
-                                        <button id="btn-filter-today-menu" class="btn btn-outline-success font-weight-bold btn-block">
-                                            <i class="fas fa-magic mr-1"></i> Thực đơn hôm nay (<span id="btn-limit-text">≤ 50k</span>)
-                                        </button>
-                                    </div>
                                 </div>
                             </div>
 
@@ -193,10 +192,6 @@
                     </div>
 
                     <aside class="col-lg-4 mb-4">
-                        <div class="card p-3 shadow-sm border-left-danger mb-4">
-                            <h3 class="h5 font-weight-bold text-danger"><i class="fas fa-shield-alt mr-2"></i>Cảnh Báo Thông Minh (US05)</h3>
-                            <p class="small text-muted mb-0">Hệ thống tự động gắn nhãn <span class="badge badge-danger">⚠️ Vượt hạn mức</span> cho các món có giá cao hơn hạn mức 1 bữa ăn của bạn để tránh chi tiêu cảm tính.</p>
-                        </div>
                         <div class="card p-3 shadow-sm">
                             <h3 class="h5 font-weight-bold mb-2"><i class="fas fa-users text-primary mr-2"></i>Gom Đơn Đặt Chung (US06)</h3>
                             <p class="small text-muted mb-2">Đặt chung đồ ăn với bạn cùng phòng/KTX để chia đều phí ship 15.000đ vô cùng tiết kiệm!</p>
@@ -206,7 +201,7 @@
                 </div>
             </div>
 
-            <!-- ================= TRANG 3: GIỎ HÀNG & THANH TOÁN (US05, US06, US07) ================= -->
+            <!-- ================= TRANG 3: GIỎ HÀNG & THANH TOÁN (US06, US07) ================= -->
             <div id="page-cart" class="page-view d-none">
                 <h2 class="h3 font-weight-bold mb-3"><i class="fas fa-shopping-cart text-danger mr-2"></i>Giỏ Hàng Của Bạn</h2>
 
@@ -260,12 +255,8 @@
                         </div>
                     </div>
 
-                    <!-- TÓM TẮT & FORM THANH TOÁN (US05 & US07) -->
+                    <!-- TÓM TẮT & FORM THANH TOÁN (US07) -->
                     <div class="col-lg-5">
-                        <!-- US05: CẢNH BÁO CẢM TÍNH -->
-                        <div id="cart-budget-alert" class="alert alert-warning border-warning d-none">
-                            <i class="fas fa-exclamation-triangle mr-1"></i> <strong>Cảnh báo chi tiêu:</strong> Tổng đơn hàng này (<span id="alert-cart-total">0đ</span>) vượt quá hạn mức bữa ăn (<span id="alert-meal-limit">0đ</span>) của bạn!
-                        </div>
 
                         <div class="card p-3 shadow-sm border-0 mb-4">
                             <h3 class="h5 font-weight-bold mb-3">Tóm Tắt Đơn Hàng</h3>
@@ -322,7 +313,7 @@
                                     <input type="text" id="checkout-address" class="form-control form-control-sm" value="Phòng 402, KTX Khu A" required>
                                 </div>
                                 <button type="submit" class="btn btn-danger btn-block font-weight-bold py-2">
-                                    <i class="fas fa-check-circle mr-1"></i> Xác Nhận Đặt Hàng & Trừ Quỹ (US05)
+                                    <i class="fas fa-check-circle mr-1"></i> Xác Nhận Đặt Hàng
                                 </button>
                             </form>
                         </div>
@@ -330,47 +321,7 @@
                 </div>
             </div>
 
-            <!-- ================= TRANG 4: TÍNH NGÂN SÁCH (US01 & US05) ================= -->
-            <div id="page-calculator" class="page-view d-none">
-                <div class="row justify-content-center">
-                    <div class="col-lg-8">
-                        <section class="card p-4 shadow-sm border-0 mb-4">
-                            <h2 class="h3 font-weight-bold mb-3"><i class="fas fa-calculator text-primary mr-2"></i>US01: Thiết Lập Ngân Sách Ăn Uống</h2>
-                            <p class="text-muted small">Nhập số tiền bạn còn lại trong tháng. Hệ thống sẽ tự chia hạn mức 1 bữa ăn và đề xuất menu phù hợp.</p>
-
-                            <form id="calc-form">
-                                <div class="form-row">
-                                    <div class="form-group col-md-6">
-                                        <label for="monthly-budget"><strong>Ngân sách ăn uống còn lại tháng này (VNĐ):</strong></label>
-                                        <input type="number" id="monthly-budget" class="form-control" value="3000000" min="100000" step="50000">
-                                    </div>
-                                    <div class="form-group col-md-6">
-                                        <label for="days-count"><strong>Số ngày còn lại trong tháng:</strong></label>
-                                        <input type="number" id="days-count" class="form-control" value="30" min="1" max="31">
-                                    </div>
-                                </div>
-                                <button type="submit" class="btn btn-primary font-weight-bold">
-                                    <i class="fas fa-save mr-1"></i> Cập Nhật Hạn Mức & Đề Xuất Thực Đơn
-                                </button>
-                            </form>
-
-                            <div id="calc-result" class="mt-4 p-3 bg-light rounded border">
-                                <h4 class="h5 font-weight-bold text-success mb-2">Hạn Mức Chi Tiêu Của Bạn:</h4>
-                                <ul class="mb-3">
-                                    <li>Ngân sách dành cho ăn uống/ngày: <strong id="res-daily" class="text-danger">50.000 VNĐ</strong></li>
-                                    <li>Hạn mức khuyến nghị/bữa ăn (3 bữa/ngày): <strong id="res-meal" class="text-dark font-weight-bold">16.666 VNĐ</strong></li>
-                                </ul>
-
-                                <button class="btn btn-success font-weight-bold js-nav-link" data-target="#page-menu" id="btn-go-suggested-menu">
-                                    <i class="fas fa-utensils mr-1"></i> Xem Thực Đơn Phù Hợp Hạn Mức
-                                </button>
-                            </div>
-                        </section>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ================= TRANG 5: THEO DÕI ĐƠN HÀNG REALTIME (US08) ================= -->
+            <!-- ================= TRANG 4: THEO DÕI ĐƠN HÀNG REALTIME (US08) ================= -->
             <div id="page-tracking" class="page-view d-none">
                 <div class="row justify-content-center">
                     <div class="col-lg-8">
@@ -434,19 +385,48 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="bg-dark text-white pt-4 pb-3 mt-auto">
-        <div class="container text-center text-md-left">
-            <div class="row">
-                <div class="col-md-6 mb-3">
-                    <h5 class="font-weight-bold text-warning">Cơm Tấm Sinh Viên</h5>
-                    <p class="small text-muted mb-0">Tích hợp trọn bộ US01 - US08 đáp ứng đầy đủ yêu cầu bài tập đồ án.</p>
-                </div>
-                <div class="col-md-6 mb-3 text-md-right">
-                    <p class="small mb-1">&copy; 2026 Quán Cơm Tấm Sinh Viên.</p>
-                </div>
-            </div>
+    <footer class="site-footer">
+    <div class="footer-content">
+        <div>
+            <h3><a class="site-brand" href="index.html" aria-label="LumiFood – Trang chủ"><span class="site-brand-name">Lumi<span class="site-brand-accent">Food</span></span></a></h3>
+            <p>
+                LumiFood mang đến những món ăn ngon,
+                đa dạng và phù hợp với nhu cầu của
+                học sinh, sinh viên và người trẻ.
+            </p>
         </div>
-    </footer>
+
+        <div>
+            <h3>Danh mục</h3>
+            <ul>
+                <li>Cơm</li>
+                <li>Bún / Phở / Mì</li>
+                <li>Đồ uống</li>
+                <li>Ăn vặt</li>
+            </ul>
+        </div>
+
+        <div>
+            <h3>Hỗ trợ khách hàng</h3>
+            <ul>
+                <li><a href="pages/chinh-sach.html#giao-hang">Chính sách giao hàng</a></li>
+                <li><a href="pages/chinh-sach.html#hoan-tien">Hủy và hoàn tiền</a></li>
+                <li><a href="pages/chinh-sach.html#bao-mat">Bảo mật thông tin</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3>Liên hệ</h3>
+            <ul>
+                <li>0963554772</li>
+                <li><a href="pages/contact.html">Liên hệ LumiFood</a></li>
+                <li>Chùa Bộc, Hà Nội, Việt Nam</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="copyright">© 2026 LumiFood. All rights reserved.</div>
+</footer>
 
     <!-- TOAST NOTIFICATION -->
     <div id="toast-notification" class="alert alert-success shadow-lg border-0" role="alert">
@@ -457,7 +437,7 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js"></script>
 
-    <!-- LOGIC JAVASCRIPT XỬ LÝ TRỌN BỘ US01 - US08 -->
+    <!-- JAVASCRIPT: THỰC ĐƠN, GIỎ HÀNG VÀ ĐẶT HÀNG -->
     <script>
         // DỮ LIỆU SẢN PHẨM MẪU
         const rawProductsData = [
@@ -473,25 +453,10 @@
 
         // STATE QUẢN LÝ (LOCALSTORAGE)
         let cart = JSON.parse(localStorage.getItem('student_cart')) || [];
-        let monthlyBudget = parseFloat(localStorage.getItem('student_monthly_budget')) || 3000000;
-        let mealLimit = parseFloat(localStorage.getItem('student_meal_limit')) || 30000;
-        let isTodayMenuOnly = false;
 
         function saveCart() {
             localStorage.setItem('student_cart', JSON.stringify(cart));
             updateCartBadge();
-        }
-
-        function saveBudgetState() {
-            localStorage.setItem('student_monthly_budget', monthlyBudget);
-            localStorage.setItem('student_meal_limit', mealLimit);
-            updateGlobalBudgetHeader();
-        }
-
-        function updateGlobalBudgetHeader() {
-            $('#global-monthly-budget').text(monthlyBudget.toLocaleString('vi-VN') + ' VNĐ');
-            $('#global-meal-limit').text(mealLimit.toLocaleString('vi-VN') + ' VNĐ');
-            $('#btn-limit-text').text('≤ ' + Math.floor(mealLimit/1000) + 'k');
         }
 
         function updateCartBadge() {
@@ -517,13 +482,8 @@
             if (targetId === '#page-tracking') startOrderSimulation();
         }
 
-        // US01 & US05: RENDER SẢN PHẨM VỚI CẢNH BÁO HẠN MỨC
+        // Hiển thị thẻ món ăn
         function createProductCard(p) {
-            const isOverLimit = p.price > mealLimit;
-            const statusTag = isOverLimit 
-                ? `<span class="warning-tag"><i class="fas fa-exclamation-triangle mr-1"></i>Vượt hạn mức (${p.price.toLocaleString('vi-VN')}đ)</span>`
-                : `<span class="success-tag"><i class="fas fa-check mr-1"></i>Chuẩn ngân sách</span>`;
-
             return `
                 <div class="col-md-6 col-lg-4 mb-4">
                     <article class="card card-product">
@@ -531,7 +491,6 @@
                         <div class="card-body d-flex flex-column">
                             <div class="d-flex justify-content-between align-items-center mb-2">
                                 <span class="price-badge">${p.price.toLocaleString('vi-VN')} đ</span>
-                                ${statusTag}
                             </div>
                             <h3 class="h6 font-weight-bold card-title">${p.name}</h3>
                             <p class="card-text small text-muted flex-grow-1">${p.desc}</p>
@@ -547,11 +506,9 @@
         function renderProducts(products) {
             const container = $('#product-list');
             container.empty();
-            let filtered = products;
-
-            if (isTodayMenuOnly) {
-                filtered = products.filter(p => p.price <= mealLimit);
-            }
+            const keyword = $('#search-input').val().trim().toLocaleLowerCase('vi');
+            const category = $('#category-filter').val();
+            const filtered = products.filter(p => (!keyword || p.name.toLocaleLowerCase('vi').includes(keyword)) && (category === 'all' || p.category === category));
 
             if (filtered.length === 0) {
                 $('#no-results').removeClass('d-none');
@@ -573,7 +530,7 @@
             showToast(`Đã thêm "${product.name}" vào giỏ hàng!`);
         }
 
-        // US05, US06, US07: RENDER GIỎ HÀNG & TÍNH TOÁN NÂNG CAO
+        // US06, US07: RENDER GIỎ HÀNG & TÍNH TOÁN NÂNG CAO
         function renderCartTable() {
             const tbody = $('#cart-table-body');
             tbody.empty();
@@ -614,15 +571,6 @@
             $('#cart-subtotal').text(subtotal.toLocaleString('vi-VN') + ' VNĐ');
             $('#cart-total').text(grandTotal.toLocaleString('vi-VN') + ' VNĐ');
 
-            // US05: Hiển thị cảnh báo nếu Tổng Đơn > Hạn Mức Bữa Ăn
-            if (grandTotal > mealLimit) {
-                $('#alert-cart-total').text(grandTotal.toLocaleString('vi-VN') + 'đ');
-                $('#alert-meal-limit').text(mealLimit.toLocaleString('vi-VN') + 'đ');
-                $('#cart-budget-alert').removeClass('d-none');
-            } else {
-                $('#cart-budget-alert').addClass('d-none');
-            }
-
             // US06: Tính toán chia tiền nhóm đặt chung
             calculateGroupSplit(grandTotal, shipFee);
         }
@@ -655,7 +603,6 @@
 
         // INITIALIZATION & EVENT HANDLERS
         $(document).ready(function() {
-            saveBudgetState();
             updateCartBadge();
 
             // Render Featured Products trên Trang chủ
@@ -671,22 +618,11 @@
                 let title = 'Trang chủ';
                 if (target === '#page-menu') title = 'Thực đơn món ăn';
                 if (target === '#page-cart') title = 'Giỏ hàng & Thanh toán';
-                if (target === '#page-calculator') title = 'Tính ngân sách';
                 if (target === '#page-tracking') title = 'Theo dõi đơn hàng';
                 switchPage(target, title);
             });
+            $('#search-input, #category-filter').on('input change', () => renderProducts(rawProductsData));
 
-            // US01: Bật/Tắt Lọc Thực đơn hôm nay theo Hạn Mức
-            $('#btn-filter-today-menu').on('click', function() {
-                isTodayMenuOnly = !isTodayMenuOnly;
-                if (isTodayMenuOnly) {
-                    $(this).removeClass('btn-outline-success').addClass('btn-success text-white');
-                    showToast(`Đã bật chế độ gợi ý món ≤ ${mealLimit.toLocaleString('vi-VN')}đ`);
-                } else {
-                    $(this).removeClass('btn-success text-white').addClass('btn-outline-success');
-                }
-                renderProducts(rawProductsData);
-            });
 
             // Thêm vào giỏ hàng
             $(document).on('click', '.btn-add-cart', function() {
@@ -744,7 +680,7 @@
                 }
             });
 
-            // US05 & US07: THỰC HIỆN ĐẶT HÀNG & TRỪ QUỸ TỰ ĐỘNG
+            // US07: THỰC HIỆN ĐẶT HÀNG
             $('#checkout-form').on('submit', function(e) {
                 e.preventDefault();
                 if (cart.length === 0) return;
@@ -752,37 +688,12 @@
                 const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
                 const grandTotal = subtotal + 15000;
 
-                // US05: Tự động trừ quỹ ngân sách còn lại
-                monthlyBudget -= grandTotal;
-                if (monthlyBudget < 0) monthlyBudget = 0;
-                
-                // Cập nhật lại hạn mức bữa ăn dựa trên ngân sách còn lại
-                mealLimit = Math.floor((monthlyBudget / 30) / 3);
-                saveBudgetState();
-
-                showToast(`🎉 Đặt hàng thành công! Đã trừ ${grandTotal.toLocaleString('vi-VN')}đ vào quỹ ăn tháng.`);
+                showToast(`🎉 Đặt hàng thành công! Tổng thanh toán: ${grandTotal.toLocaleString('vi-VN')}đ.`);
 
                 // Clear giỏ hàng và chuyển sang US08 Theo Dõi Đơn Hàng Realtime
                 cart = [];
                 saveCart();
                 switchPage('#page-tracking', 'Theo dõi đơn hàng');
-            });
-
-            // US01: TÍNH NGÂN SÁCH TRONG CÔNG CỤ TÍNH
-            $('#calc-form').on('submit', function(e) {
-                e.preventDefault();
-                const budget = parseFloat($('#monthly-budget').val()) || 0;
-                const days = parseInt($('#days-count').val()) || 30;
-
-                monthlyBudget = budget;
-                mealLimit = Math.floor((budget / days) / 3);
-
-                saveBudgetState();
-
-                $('#res-daily').text(Math.floor(budget / days).toLocaleString('vi-VN') + ' VNĐ');
-                $('#res-meal').text(mealLimit.toLocaleString('vi-VN') + ' VNĐ');
-
-                showToast('Đã lưu hạn mức mới! Hệ thống đã cập nhật gợi ý món ăn.');
             });
         });
     </script>

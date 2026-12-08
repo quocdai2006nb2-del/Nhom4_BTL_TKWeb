@@ -1,0 +1,29 @@
+/* Trang chính sách LumiFood — tách biệt, không ảnh hưởng footer chung. */
+.policy-main { width: min(1120px, calc(100% - 40px)); margin: 36px auto 72px; color: #2e322e; }
+.policy-heading { max-width: 820px; margin-bottom: 24px; }
+.policy-eyebrow { margin: 0 0 10px; color: #bd3828; letter-spacing: .14em; font-size: .77rem; font-weight: 800; }
+.policy-main h1 { margin: 0 0 12px; font-size: clamp(1.85rem, 3.5vw, 2.65rem); line-height: 1.2; color: #292c2a; }
+.policy-lead { margin: 0 0 20px; color: #61706a; font-size: 1.02rem; line-height: 1.7; }
+.policy-disclaimer { margin: 0; padding: 16px 20px; background: #fff5ec; border-left: 4px solid #db7446; border-radius: 0 12px 12px 0; color: #5b4435; line-height: 1.65; }
+.policy-jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 30px; }
+.policy-jump a { display: inline-flex; align-items: center; min-height: 38px; padding: 7px 14px; background: #fff; border: 1px solid #e8ded3; border-radius: 999px; color: #544941; text-decoration: none; font-size: .9rem; font-weight: 600; transition: background .2s, color .2s, border-color .2s; }
+.policy-jump a:hover, .policy-jump a:focus-visible { background: #c4271d; color: #fff; border-color: #c4271d; }
+.policy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.policy-card { min-width: 0; margin: 0; padding: 28px; background: #fff; border: 1px solid #e9e0d8; border-radius: 16px; box-shadow: 0 6px 22px rgb(49 38 25 / 4%); scroll-margin-top: 120px; }
+.policy-index { display: inline-block; margin-bottom: 12px; color: #c4271d; font-size: .77rem; font-weight: 800; letter-spacing: .08em; }
+.policy-main .policy-card h2 { margin: 0 0 14px; color: #302b27; font-size: 1.25rem; line-height: 1.35; }
+.policy-card p, .policy-card li { color: #59615c; line-height: 1.75; }
+.policy-card p { margin: 0 0 14px; }
+.policy-card a:not(.policy-contact) { color: #a32920; text-underline-offset: 3px; }
+.policy-steps { padding-left: 21px; margin: 0; }
+.policy-steps li + li { margin-top: 8px; }
+.policy-rates { display: grid; gap: 8px; margin: 16px 0; }
+.policy-rates > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 12px 14px; background: #faf5f0; border-radius: 9px; }
+.policy-rates strong { color: #b63123; }
+.policy-card .policy-note { margin-top: 16px; color: #68736d; font-size: .9rem; }
+.policy-card code { padding: 3px 7px; background: #fff1e9; border-radius: 5px; color: #b02e22; font-weight: 700; }
+.policy-card-support { background: #fcf8f2; }
+.policy-contact { display: inline-flex; gap: 8px; align-items: center; padding: 11px 18px; border-radius: 8px; background: #c4271d; color: #fff; font-weight: 700; text-decoration: none; }
+.policy-contact:hover, .policy-contact:focus-visible { background: #a81e17; color: #fff; }
+@media (max-width: 740px) { .policy-main { width: min(100% - 28px, 620px); margin: 24px auto 48px; } .policy-grid { grid-template-columns: 1fr; gap: 14px; } .policy-card { padding: 22px 20px; } .policy-jump { gap: 8px; margin: 22px 0; } .policy-jump a { font-size: .84rem; padding: 6px 11px; } }
+@media (prefers-reduced-motion: reduce) { .policy-jump a { transition: none; } }

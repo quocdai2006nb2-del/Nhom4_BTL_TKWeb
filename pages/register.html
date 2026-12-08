@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng ký | LumiFood</title>
+  
+  <link rel="stylesheet" href="../assets/css/auth.css">
+  <script src="../assets/js/auth.js" defer></script>
+  <script src="../assets/js/support-chat.js" defer></script>
+</head>
+<body class="auth-page">
+  <div class="auth-layout">
+    <aside class="auth-visual" aria-label="Giới thiệu LumiFood">
+      <a class="auth-visual-logo site-brand" href="../index.html" aria-label="LumiFood – Trang chủ"><span class="site-brand-name">Lumi<span class="site-brand-accent">Food</span></span></a>
+      <div class="auth-visual-content">
+        <span class="auth-eyebrow">MÓN NGON MỖI NGÀY</span>
+        <h2>Ăn ngon hơn,<br>mỗi ngày vui hơn.</h2>
+        <p>Khám phá thực đơn hấp dẫn, chọn món yêu thích và đặt hàng thật tiện lợi.</p>
+      </div>
+      <div class="auth-food-grid" aria-hidden="true">
+        <img src="../assets/images/com-tam.jpg" alt="">
+        <img src="../assets/images/pho-bo.jpg" alt="">
+        <img src="../assets/images/tra-sua.jpg" alt="">
+      </div>
+      <div class="auth-visual-foot">LumiFood · Món ngon quanh bạn</div>
+    </aside>
+    <main class="auth-main">
+      <div class="auth-main-inner">
+       <div class="auth-topbar">
+  <a class="auth-logo site-brand" href="../index.html" aria-label="LumiFood – Trang chủ"><span class="site-brand-name">Lumi<span class="site-brand-accent">Food</span></span></a>
+  <a class="auth-home-link" href="../index.html">← Về trang chủ</a>
+</div>
+        <div class="auth-content">
+          <span class="auth-overline">TÀI KHOẢN LUMIFOOD</span>
+          <h1>Bắt đầu cùng LumiFood</h1>
+          <p class="auth-intro">Tạo tài khoản để đặt món nhanh hơn.</p>
+          <form id="auth-register" class="auth-form">
+            <label for="auth-name">Họ và tên</label><input id="auth-name" name="name" placeholder="Họ tên của bạn" autocomplete="name" maxlength="80" required>
+<label for="auth-email">Email</label><input id="auth-email" type="email" name="email" placeholder="tenban@example.com" autocomplete="email" maxlength="120" required>
+<label for="auth-password">Mật khẩu <span class="label-note">(ít nhất 8 ký tự)</span></label><div class="password-field"><input id="auth-password" type="password" name="password" placeholder="Tạo mật khẩu" autocomplete="new-password" minlength="8" required><button class="password-toggle" type="button" aria-label="Hiện mật khẩu" aria-pressed="false" data-password-toggle>Xem</button></div>
+<label for="auth-confirm">Xác nhận mật khẩu</label><div class="password-field"><input id="auth-confirm" type="password" name="confirm" placeholder="Nhập lại mật khẩu" autocomplete="new-password" minlength="8" required><button class="password-toggle" type="button" aria-label="Hiện mật khẩu xác nhận" aria-pressed="false" data-password-toggle>Xem</button></div>
+            <button class="auth-submit" type="submit">Tạo tài khoản <span aria-hidden="true">→</span></button>
+          </form>
+          <p id="auth-message" role="alert" aria-live="polite"></p>
+          <p class="auth-switch">Đã có tài khoản? <a id="auth-other" href="login.html">Đăng nhập</a></p>
+        </div>
+        <p class="auth-bottom-note">Chào mừng bạn đến với LumiFood.</p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

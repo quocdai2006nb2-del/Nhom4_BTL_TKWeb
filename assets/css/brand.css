@@ -1,0 +1,23 @@
+.site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.48em;
+    color: var(--site-brand-ink, #3a1f03);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+    text-decoration: none;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.site-brand::before {
+    content: "";
+    flex: 0 0 auto;
+    width: var(--site-brand-size, 1.95em);
+    aspect-ratio: 1;
+    background: url('../images/lumifood-logo.png') center / contain no-repeat;
+}
+
+.site-brand .site-brand-name { color: var(--site-brand-ink, #3a1f03); }
+.site-brand .site-brand-accent { color: var(--site-brand-accent, #a82016); }

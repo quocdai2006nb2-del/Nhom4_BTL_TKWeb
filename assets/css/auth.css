@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+@import url('brand.css');
+@import url('support-chat.css');
+:root{--auth-orange:#ff7a00;--auth-red:#c4271d;--auth-red-hover:#a01f17;--auth-ink:#3a1f03;--auth-muted:#5b6f6c;--auth-border:#e8ddd2;--auth-cream:#fffdf9}
+*{box-sizing:border-box}
+body.auth-page{margin:0;min-height:100vh;background:var(--auth-cream);color:var(--auth-ink);font-family:'Be Vietnam Pro',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.auth-layout{display:grid;grid-template-columns:minmax(360px,46%) minmax(0,1fr);min-height:100vh}
+.auth-visual{position:relative;display:flex;flex-direction:column;isolation:isolate;overflow:hidden;padding:clamp(28px,4.5vw,66px);background:linear-gradient(150deg,#fff0db 0%,#ffd5a0 64%,#ffbf77 100%)}
+.auth-visual::before{content:"";position:absolute;width:470px;height:470px;right:-210px;top:5%;background:#fffdf988;border-radius:50%;z-index:-1}
+.auth-visual::after{content:"";position:absolute;width:300px;height:300px;left:-170px;bottom:10%;background:#ff7a0020;border-radius:50%;z-index:-1}
+.auth-visual-logo{text-decoration:none;color:var(--auth-ink);font-size:clamp(22px,2.1vw,29px);font-weight:800;letter-spacing:-1px;align-self:flex-start}
+.auth-visual-content{margin-top:clamp(55px,11vh,120px);max-width:495px;position:relative;z-index:1}
+.auth-eyebrow,.auth-overline{font-size:.73rem;letter-spacing:.15em;font-weight:800;color:var(--auth-red)}
+.auth-visual-content h2{font-size:clamp(34px,3.9vw,60px);line-height:1.2;letter-spacing:-.05em;margin:22px 0;color:var(--auth-ink)}
+.auth-visual-content p{max-width:420px;line-height:1.8;font-size:1rem;color:var(--auth-ink);margin:0}
+.auth-food-grid{display:grid;grid-template-columns:1.13fr .9fr;grid-template-rows:120px 120px;gap:14px;max-width:490px;width:100%;margin:45px 0 34px;transform:rotate(-3deg)}
+.auth-food-grid img{width:100%;height:100%;display:block;object-fit:cover;border:6px solid var(--auth-cream);border-radius:20px;box-shadow:0 12px 27px #6f35251c}
+.auth-food-grid img:first-child{grid-row:1/3}
+.auth-visual-foot{margin-top:auto;color:var(--auth-ink);font-size:.77rem;font-weight:600}
+.auth-main{display:flex;align-items:stretch;justify-content:center;padding:32px clamp(28px,5vw,80px);background:var(--auth-cream)}
+.auth-main-inner{display:flex;flex-direction:column;max-width:468px;width:100%;min-height:calc(100vh - 64px)}
+.auth-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.auth-logo{font-weight:800;font-size:23px;letter-spacing:-.05em;color:var(--auth-red);text-decoration:none}
+.auth-home-link{text-decoration:none;font-size:.82rem;font-weight:600;color:var(--auth-ink)}
+.auth-home-link:hover,.auth-switch a:hover{text-decoration:underline}
+.auth-content{width:100%;margin:auto 0;padding:46px 0 36px}
+.auth-content h1{font-size:clamp(26px,2.7vw,37px);letter-spacing:-.045em;line-height:1.25;margin:13px 0 10px;color:var(--auth-ink)}
+.auth-intro{font-size:.93rem;line-height:1.7;color:var(--auth-muted);margin:0 0 28px}
+.auth-form{display:grid;grid-template-columns:1fr;gap:9px}
+.auth-form label{font-size:.84rem;font-weight:700;color:var(--auth-ink);margin-top:7px}
+.label-note{font-weight:500;color:var(--auth-muted)}
+.auth-form input{width:100%;min-width:0;min-height:48px;padding:12px 14px;border:1px solid var(--auth-border);border-radius:11px;background:#fff;font:inherit;font-size:.9rem;color:var(--auth-ink);outline:none;transition:border-color .16s,box-shadow .16s}
+.auth-form input::placeholder{color:#8a8983}
+.auth-form input:focus{border-color:var(--auth-red);box-shadow:0 0 0 3px #c4271d18}
+.password-field{position:relative}
+.password-field input{padding-right:72px}
+.password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--auth-red);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;min-height:36px;padding:0 9px;border-radius:7px}
+.password-toggle:hover{background:#fff0df}
+.password-toggle:focus-visible{outline:2px solid var(--auth-red);outline-offset:1px}
+.auth-submit{margin-top:20px;min-height:52px;padding:12px 18px;border:0;border-radius:11px;background:var(--auth-red);color:white;font:inherit;font-size:.95rem;font-weight:800;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background .15s,transform .15s}
+.auth-submit span{font-size:1.25rem}
+.auth-submit:hover{background:var(--auth-red-hover)}
+.auth-submit:active{transform:translateY(1px)}
+.auth-submit:disabled{opacity:.65;cursor:wait}
+#auth-message{margin:14px 0 0;min-height:1.3em;color:#b42318;font-size:.88rem;line-height:1.5}
+.auth-switch{margin:20px 0 0;text-align:center;color:var(--auth-muted);font-size:.88rem;line-height:1.6}
+.auth-switch a{font-weight:800;color:var(--auth-red);text-decoration:none}
+.auth-bottom-note{color:var(--auth-muted);text-align:center;font-size:.76rem;margin:0;padding-top:10px}
+@media(max-width:960px){.auth-layout{grid-template-columns:minmax(300px,40%) minmax(0,1fr)}.auth-visual{padding:26px}.auth-visual-content{margin-top:55px}.auth-food-grid{grid-template-rows:95px 95px}.auth-main{padding:28px}.auth-main-inner{min-height:calc(100vh - 56px)}}
+@media(max-width:720px){.auth-layout{display:block;min-height:100vh}.auth-visual{display:none}.auth-main{padding:20px 22px 28px;min-height:100vh}.auth-main-inner{min-height:calc(100vh - 48px)}.auth-content{margin:auto 0}.auth-topbar{padding-top:8px}}
+@media(max-width:380px){.auth-main{padding-left:17px;padding-right:17px}.auth-logo{font-size:21px}.auth-home-link{font-size:.75rem}.auth-content h1{font-size:25px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Đồng bộ màu thương hiệu LumiFood với main.css / site-layout.css. */
+.auth-visual{border-top:6px solid var(--auth-orange)}
+.auth-main{border-top:6px solid var(--auth-orange)}
+.auth-visual-logo:hover,.auth-home-link:hover{color:var(--auth-red)}
+.auth-submit:focus-visible,.auth-switch a:focus-visible,.auth-home-link:focus-visible,.auth-logo:focus-visible,.auth-visual-logo:focus-visible{outline:2px solid var(--auth-red);outline-offset:3px}

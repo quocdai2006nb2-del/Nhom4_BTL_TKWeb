@@ -1,0 +1,8 @@
+.products-page .product-card.favorite-host { position: relative; }
+.favorite-button { border: 1px solid #ecd4c7; background: #fff; color: var(--red,#c4271d); width: 40px; height: 40px; border-radius: 50%; font-size: 26px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.products-page .favorite-button { position: absolute; top: 12px; right: 12px; z-index: 2; box-shadow: 0 2px 9px #0002; }
+.product-detail-page .favorite-button { margin-bottom: 10px; }
+.favorite-button.is-favorite { background: #fff0ed; border-color: var(--red,#c4271d); }
+.favorite-button:focus-visible { outline: 2px solid var(--ink,#3a1f03); outline-offset: 2px; }
+.favorites-filter { display: inline-flex; align-items: center; gap: 8px; padding: 12px 0; font-weight: 600; cursor: pointer; }
+.favorites-filter input { width: 17px; height: 17px; accent-color: var(--red,#c4271d); }

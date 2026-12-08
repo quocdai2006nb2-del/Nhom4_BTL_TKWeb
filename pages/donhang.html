@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đơn hàng của bạn | LumiFood</title>
+    
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/order.css">
+    <link rel="stylesheet" href="../assets/css/site-layout.css">
+    <script src="../assets/js/cart.js" defer></script>
+    <script src="../assets/js/budget-bridge.js" defer></script>
+    <script src="../assets/js/order.js" defer></script>
+    <link rel="stylesheet" href="../assets/css/site-extras.css">
+    <script src="../assets/js/auth.js" defer></script>
+    <script src="../assets/js/support-chat.js" defer></script>
+    <script src="../assets/js/site-extras.js" defer></script>
+</head>
+<body class="site-layout-page order-page">
+<header class="site-header" data-header-promotion>
+    <div class="site-header-inner">
+        <a class="site-brand" href="../index.html" aria-label="LumiFood – Trang chủ"><span class="site-brand-name">Lumi<span class="site-brand-accent">Food</span></span></a>
+        <nav class="site-navigation" id="site-navigation" aria-label="Điều hướng chính">
+            <ul class="site-nav-list">
+                <li><a href="../index.html">Trang chủ</a></li>
+                <li data-category-menu><a href="products.html">Thực đơn</a></li>
+                <li><a href="calculator.html">Tính ngân sách</a></li>
+                <li><a href="about.html">Giới thiệu</a></li>
+                <li><a href="contact.html">Liên hệ</a></li>
+                <li><a href="chinh-sach.html">Chính sách</a></li>
+            </ul>
+        </nav>
+        <div class="site-header-actions">
+            <a class="site-account" href="login.html" data-site-account><span class="site-account-icon" aria-hidden="true"></span><span class="site-account-name">Đăng ký/Đăng nhập</span></a>
+            <a class="site-cart" href="giohang.html"><span class="site-cart-icon" aria-hidden="true"></span><span class="site-cart-label">Giỏ hàng</span><span class="site-cart-count" data-cart-count>0</span></a>
+            <button class="site-menu-button" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Mở menu" hidden><span aria-hidden="true"></span></button>
+        </div>
+    </div>
+</header>
+    <main>
+        <section id="order-empty" class="order-panel" hidden>
+            <h1>Chưa có đơn hàng</h1>
+            <p>Tài khoản này chưa có đơn hàng nào. Hãy chọn món và đặt hàng để xem chi tiết tại đây.</p>
+            <a href="products.html" class="btn btn-red">Xem thực đơn</a>
+        </section>
+        <div id="order-content" hidden>
+            <div class="order-heading">
+                <h1>Đặt hàng thành công!</h1>
+                <p>Cảm ơn bạn đã chọn LumiFood. Đây là thông tin đơn hàng vừa đặt.</p>
+                <p class="order-meta">Mã đơn: <strong id="order-id"></strong> · Đặt lúc: <span id="order-date"></span></p>
+            </div>
+            <section class="order-panel" aria-labelledby="order-status-title">
+                <h2 id="order-status-title">Trạng thái đơn hàng</h2>
+                <p id="order-status" class="order-status" role="status" aria-live="polite"></p>
+                <ol class="order-timeline" aria-label="Tiến trình đơn hàng">
+                    <li>Chờ xác nhận</li>
+                    <li>Đang chuẩn bị</li>
+                    <li>Đang giao</li>
+                    <li>Đã giao</li>
+                </ol>
+                
+            </section>
+            <div class="order-columns">
+                <section class="order-panel" aria-labelledby="order-items-title">
+                    <h2 id="order-items-title">Món đã đặt</h2>
+                    <div id="order-items"></div>
+                    <dl class="order-totals">
+                        <div><dt>Tạm tính</dt><dd id="order-subtotal"></dd></div>
+                        <div><dt>Phí giao hàng</dt><dd id="order-shipping"></dd></div>
+                        <div id="order-discount-row" hidden><dt id="order-voucher">Giảm giá</dt><dd id="order-discount"></dd></div>
+                        <div class="order-total"><dt>Tổng thanh toán</dt><dd id="order-total"></dd></div>
+                    </dl>
+                </section>
+                <section class="order-panel" aria-labelledby="order-customer-title">
+                    <h2 id="order-customer-title">Thông tin nhận hàng</h2>
+                    <dl class="order-customer">
+                        <dt>Người nhận</dt><dd id="customer-name"></dd>
+                        <dt>Số điện thoại</dt><dd id="customer-phone"></dd>
+                        <dt>Địa chỉ</dt><dd id="customer-address"></dd>
+                        <div id="customer-email-row" hidden><dt>Email</dt><dd id="customer-email"></dd></div>
+                        <dt>Thanh toán</dt><dd id="order-payment"></dd>
+                    </dl>
+                </section>
+            </div>
+            <div class="order-actions">
+                <a href="products.html" class="btn btn-red">Tiếp tục chọn món</a>
+                <a href="../index.html" class="btn btn-outline">Về trang chủ</a>
+            </div>
+        </div>
+        <noscript><p>Hãy bật JavaScript để xem chi tiết và trạng thái đơn hàng.</p></noscript>
+    </main>
+<footer class="site-footer">
+    <div class="footer-content">
+        <div>
+            <h3><a class="site-brand" href="../index.html" aria-label="LumiFood – Trang chủ"><span class="site-brand-name">Lumi<span class="site-brand-accent">Food</span></span></a></h3>
+            <p>
+                LumiFood mang đến những món ăn ngon,
+                đa dạng và phù hợp với nhu cầu của
+                học sinh, sinh viên và người trẻ.
+            </p>
+        </div>
+
+        <div>
+            <h3>Danh mục</h3>
+            <ul>
+                <li>Cơm</li>
+                <li>Bún / Phở / Mì</li>
+                <li>Đồ uống</li>
+                <li>Ăn vặt</li>
+            </ul>
+        </div>
+
+        <div>
+            <h3>Hỗ trợ khách hàng</h3>
+            <ul>
+                <li><a href="chinh-sach.html#giao-hang">Chính sách giao hàng</a></li>
+                <li><a href="chinh-sach.html#hoan-tien">Hủy và hoàn tiền</a></li>
+                <li><a href="chinh-sach.html#bao-mat">Bảo mật thông tin</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3>Liên hệ</h3>
+            <ul>
+                <li>0963554772</li>
+                <li><a href="contact.html">Liên hệ LumiFood</a></li>
+                <li>Chùa Bộc, Hà Nội, Việt Nam</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="copyright">© 2026 LumiFood. All rights reserved.</div>
+</footer>
+</body>
+</html>

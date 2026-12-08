@@ -1,0 +1,202 @@
+.promotion-popup {
+    width: min(46rem, calc(100% - 1.5rem));
+    max-height: calc(100% - 1.5rem);
+    max-height: calc(100dvh - 1.5rem);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 1.5rem;
+    background: #fff9ee;
+    color: var(--ink, #3a1f03);
+    box-shadow: 0 26px 90px #210b0073;
+}
+
+.promotion-popup[open] {
+    animation: promotion-popup-enter 240ms ease-out;
+}
+
+.promotion-popup::backdrop {
+    background: rgb(37 19 10 / 70%);
+    backdrop-filter: blur(4px);
+}
+
+.promotion-popup-layout {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+}
+
+.promotion-popup-dismiss {
+    position: absolute;
+    z-index: 1;
+    top: 0.75rem;
+    right: 0.75rem;
+    margin: 0;
+}
+
+.promotion-popup-close {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid #e8cbb5;
+    border-radius: 50%;
+    background: #fff9ee;
+    color: inherit;
+    font: inherit;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.promotion-popup-close:hover {
+    background: #ffe8d3;
+}
+
+.promotion-popup-photo {
+    position: relative;
+    min-height: 12rem;
+    margin: 0;
+    background: #7a2a12;
+}
+
+.promotion-popup-photo img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 52% 50%;
+}
+
+.promotion-popup-photo figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 2.5rem 1.25rem 0.9rem;
+    background: linear-gradient(transparent, rgb(32 12 4 / 88%));
+    color: #fff;
+    font-weight: 600;
+}
+
+.promotion-popup-content {
+    padding: 3rem clamp(1.4rem, 4.5vw, 2.5rem) 2.2rem;
+    background: radial-gradient(ellipse at top right, #ffdfba, transparent 65%);
+}
+
+.promotion-popup-label {
+    margin: 0 0 0.65rem;
+    color: #8d2b1d;
+    font-size: 0.875rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.promotion-popup h2 {
+    margin: 0 0 0.9rem;
+    font-size: clamp(1.35rem, 4vw, 1.9rem);
+}
+
+.promotion-popup h2 strong {
+    display: block;
+    color: #a82016;
+    font-size: clamp(3.2rem, 9vw, 4.85rem);
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 1.05;
+}
+
+#promotion-popup-description {
+    margin: 0 0 1.1rem;
+    color: #68412e;
+}
+
+.promotion-popup-ticket {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    border: 1px dashed #b55b35;
+    border-radius: 0.8rem;
+    background: #fff0d9;
+}
+
+.promotion-popup-ticket label {
+    margin: 0;
+    padding: 0.55rem 0.8rem 0;
+    color: #75442e;
+    font-size: 0.875rem;
+}
+
+#promotion-popup-code {
+    grid-column: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 0 0.8rem 0.5rem;
+    border: 0;
+    background: transparent;
+    color: #7f2016;
+    font: 800 1.25rem/1.3 ui-monospace, Consolas, monospace;
+    letter-spacing: 0.09em;
+}
+
+.promotion-popup-copy {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: stretch;
+    padding: 0.6rem 0.75rem;
+    border: 0;
+    border-inline-start: 1px dashed #b55b35;
+    border-radius: 0 0.75rem 0.75rem 0;
+    background: transparent;
+    color: #7f2016;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.promotion-popup-copy:hover {
+    background: #ffe4bd;
+}
+
+.promotion-popup-status {
+    min-height: 1.35rem;
+    margin: 0.25rem 0 0.5rem;
+    color: #68412e;
+    font-size: 0.875rem;
+}
+
+.promotion-popup-menu {
+    display: block;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    background: #af271b;
+    color: #fff;
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+}
+
+.promotion-popup-menu:hover {
+    background: #8e1c13;
+    color: #fff;
+}
+
+.promotion-popup :focus-visible {
+    outline: 2px solid var(--ink, #3a1f03);
+    outline-offset: 2px;
+}
+
+@keyframes promotion-popup-enter {
+    from { opacity: 0; transform: translateY(0.6rem) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 36rem) {
+    .promotion-popup-layout { grid-template-columns: minmax(0, 1fr); }
+    .promotion-popup-photo { min-height: clamp(7rem, 22vh, 11rem); }
+    .promotion-popup-content { padding: 1.25rem 1.25rem 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .promotion-popup[open] { animation: none; }
+}

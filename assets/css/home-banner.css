@@ -1,0 +1,14 @@
+/* Slider nằm đúng vị trí ảnh hero cũ; không tác động ảnh sản phẩm khác. */
+.home-page .home-banner { position: relative; min-width: 0; width: 100%; overflow: hidden; border-radius: 8px; }
+.home-page .home-banner-track { display: flex; width: 100%; transition: transform .55s cubic-bezier(.22, 1, .36, 1); }
+.home-page .home-banner-slide { display: block; flex: 0 0 100%; min-width: 0; cursor: pointer; }
+.home-page .home-banner-slide img { display: block; width: 100%; height: 320px; object-fit: cover; border-radius: 8px; }
+.home-banner-prev, .home-banner-next { position: absolute; z-index: 1; top: 50%; transform: translateY(-50%); border: 0; background: #ffffffe0; color: #3a1f03; border-radius: 50%; width: 38px; height: 38px; cursor: pointer; font-size: 28px; }
+.home-banner-prev { left: 10px; }
+.home-banner-next { right: 10px; }
+.home-banner-dots { position: absolute; z-index: 1; display: flex; gap: 8px; left: 50%; bottom: 12px; transform: translateX(-50%); }
+.home-banner-dots button { background: #ffffffaa; border: 1px solid #fff; width: 12px; height: 12px; border-radius: 50%; cursor: pointer; }
+.home-banner-dots button[aria-current="true"] { background: var(--red, #c4271d); }
+.home-banner-slide:focus-visible, .home-banner-prev:focus-visible, .home-banner-next:focus-visible, .home-banner-dots button:focus-visible { outline: 3px solid var(--red, #c4271d); outline-offset: -3px; }
+@media (max-width: 700px) { .home-page .home-banner-slide img { height: 240px; } }
+@media (prefers-reduced-motion: reduce) { .home-page .home-banner-track { transition: none; } }

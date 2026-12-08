@@ -1,0 +1,387 @@
+.budget-progress {
+    width: 100%;
+    height: 12px;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.member-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 16px;
+    align-items: end;
+}
+
+.bill-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+
+/* LumiFood – Calculator. Chỉ áp dụng cho trang .calculator-page.
+   Kế thừa bảng màu, font và layout chung từ main.css / site-layout.css. */
+
+.calculator-page {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.calculator-page .calculator-container {
+    width: min(100%, 1080px);
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+}
+
+.calculator-page .calculator-title {
+    margin: 0 0 12px;
+    color: var(--ink);
+    font-size: clamp(1.8rem, 3.6vw, 2.55rem);
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    letter-spacing: -0.035em;
+}
+
+.calculator-page .calculator-description {
+    max-width: 600px;
+    margin: 0 auto 36px;
+    color: var(--gray);
+    font-size: 1rem;
+    line-height: 1.75;
+    text-align: center;
+}
+
+.calculator-page .calculator-section {
+    padding: clamp(20px, 3vw, 34px);
+    margin-bottom: 26px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.calculator-page .calculator-section h2 {
+    padding-bottom: 16px;
+    margin: 0 0 24px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    font-size: clamp(1.16rem, 2.4vw, 1.45rem);
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.calculator-page .calc-intro {
+    margin: -6px 0 24px;
+    color: var(--gray);
+    font-size: .95rem;
+}
+
+/* Form hạn mức: 2 cột desktop; 1 cột mobile. */
+.calculator-page #budgetForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+    align-items: end;
+}
+
+.calculator-page .calc-form-group {
+    min-width: 0;
+    margin-bottom: 18px;
+}
+
+.calculator-page #budgetForm .calc-form-group {
+    margin-bottom: 0;
+}
+
+.calculator-page .calc-form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--ink);
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.calculator-page .calc-form-group input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 11px 14px;
+    border: 1px solid #d7cdc2;
+    border-radius: var(--radius);
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: .94rem;
+    transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+.calculator-page .calc-form-group input::placeholder {
+    color: #89847d;
+    opacity: 1;
+}
+
+.calculator-page .calc-form-group input:hover {
+    border-color: #ad9b89;
+}
+
+.calculator-page .calc-form-group input:focus-visible {
+    outline: none;
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(196, 39, 29, .12);
+}
+
+/* Nút vẫn dùng class cũ .calc-btn để không cần sửa HTML/JS. */
+.calculator-page .calc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 19px;
+    border: 2px solid var(--red);
+    border-radius: var(--radius);
+    background: var(--red);
+    color: var(--white);
+    font: inherit;
+    font-size: .92rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: background .16s ease, border-color .16s ease, transform .16s ease;
+}
+
+.calculator-page .calc-btn:hover {
+    background: #a01f17;
+    border-color: #a01f17;
+}
+
+.calculator-page .calc-btn:active {
+    transform: translateY(1px);
+}
+
+.calculator-page .calc-btn:focus-visible {
+    outline: 3px solid rgba(196, 39, 29, .32);
+    outline-offset: 3px;
+}
+
+.calculator-page #budgetForm > .calc-btn {
+    grid-column: 1 / -1;
+    justify-self: start;
+    min-width: 180px;
+    margin-top: 4px;
+}
+
+.calculator-page .calc-button-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.calculator-page .calc-link-btn,
+.calculator-page #addMemberBtn,
+.calculator-page #copyBillBtn {
+    background: var(--white);
+    border-color: var(--ink);
+    color: var(--ink);
+}
+
+.calculator-page .calc-link-btn:hover,
+.calculator-page #addMemberBtn:hover,
+.calculator-page #copyBillBtn:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--white);
+}
+
+/* Kết quả: chỉ hiện sau khi JS bỏ hidden. */
+.calculator-page .calc-result,
+.calculator-page .bill-result {
+    margin-top: 24px;
+    padding: 22px 24px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--red);
+    border-radius: var(--radius);
+    background: #fffaf5;
+}
+
+.calculator-page .calc-result p {
+    margin: 0 0 12px;
+    color: var(--gray);
+}
+
+.calculator-page .calc-result strong {
+    color: var(--red);
+    font-size: 1.17rem;
+    font-weight: 800;
+}
+
+.calculator-page .progress-container {
+    width: 100%;
+    height: 11px;
+    margin: 13px 0;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e9e0d6;
+}
+
+.calculator-page .progress-bar,
+.calculator-page .budget-progress {
+    width: 0;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--green);
+    transition: width .3s ease;
+}
+
+/* Dòng thành viên và bảng chia bill. */
+.calculator-page #memberList {
+    display: grid;
+    gap: 12px;
+}
+
+.calculator-page .member-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: end;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #fffdf9;
+}
+
+.calculator-page .member-row .calc-form-group {
+    margin: 0;
+}
+
+.calculator-page .remove-member-btn {
+    min-height: 46px;
+    background: transparent;
+    color: var(--red);
+}
+
+.calculator-page .remove-member-btn:hover {
+    background: var(--red);
+    color: var(--white);
+}
+
+.calculator-page .bill-result {
+    overflow-x: auto;
+}
+
+.calculator-page .bill-result table,
+.calculator-page .bill-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 590px;
+    background: var(--white);
+}
+
+.calculator-page .bill-result th,
+.calculator-page .bill-result td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    font-size: .87rem;
+}
+
+.calculator-page .bill-result th {
+    background: var(--ink);
+    color: var(--white);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.calculator-page .bill-result tbody tr:nth-child(even) {
+    background: #fffaf5;
+}
+
+.calculator-page .bill-result td:last-child {
+    color: var(--red);
+    font-weight: 800;
+}
+
+.calculator-page .calc-total {
+    margin: 20px 0 16px;
+    color: var(--ink);
+    font-size: 1.08rem;
+    font-weight: 800;
+}
+
+.calculator-page .calc-msg {
+    margin: 16px 0 0;
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    font-size: .9rem;
+    line-height: 1.6;
+}
+
+.calculator-page .calc-msg.error {
+    background: #fff2ef;
+    border: 1px solid #f0b8af;
+    color: #952b23;
+}
+
+.calculator-page .calc-msg.success {
+    background: #edf9f1;
+    border: 1px solid #b7dcc3;
+    color: #1b6949;
+}
+
+/* Quan trọng: kết quả/ thông báo đang ẩn phải tiếp tục ẩn. */
+.calculator-page [hidden] {
+    display: none !important;
+}
+
+@media (max-width: 680px) {
+    .calculator-page .calculator-container {
+        padding: 32px 16px 56px;
+    }
+
+    .calculator-page .calculator-description {
+        margin-bottom: 26px;
+    }
+
+    .calculator-page #budgetForm {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .calculator-page #budgetForm > .calc-btn {
+        justify-self: stretch;
+        width: 100%;
+    }
+
+    .calculator-page .member-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .calculator-page .member-row .remove-member-btn {
+        justify-self: start;
+        min-height: 38px;
+    }
+
+    .calculator-page .calc-result,
+    .calculator-page .bill-result {
+        padding: 18px 16px;
+    }
+
+    .calculator-page .calc-button-group > * {
+        flex: 1 1 180px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .calculator-page .calc-btn,
+    .calculator-page .calc-form-group input,
+    .calculator-page .progress-bar {
+        transition: none;
+    }
+}

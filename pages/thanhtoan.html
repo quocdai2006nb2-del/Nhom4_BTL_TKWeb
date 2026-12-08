@@ -4,32 +4,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Thanh toán - LUMIFOOD</title>
+    
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/thanhtoan.css">
     <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/thanhtoan.css">
+<link rel="stylesheet" href="../assets/css/site-layout.css">
+<link rel="stylesheet" href="../assets/css/budget-bridge.css">
+<link rel="stylesheet" href="../assets/css/site-extras.css">
+
+<script src="../assets/js/auth.js" defer></script>
+<script src="../assets/js/support-chat.js" defer></script>
+<script src="../assets/js/site-extras.js" defer></script>
 </head>
-<body>
+<body class="site-layout-page checkout-page">
 
 
-   <!-- ================= HEADER ================= -->
-
- <header>
-        <div class="logo">
-            <h1>Lumi Food</h1>
-        </div>
-        <nav>
-            <ul>
-                <li><a href="index.html" class="active" aria-current="page">Trang chủ</a></li>
-                <li><a href="pages/about.html">Giới thiệu</a></li>
-                <li><a href="pages/products.html">Thực đơn</a></li>
-                <li><a href="pages/calculator.html">Tính ngân sách</a></li>
-                <li><a href="pages/thanhtoan.html">Đặt hàng</a></li>
-                <li><a href="pages/lienhe.html">Liên hệ</a></li>
+   <!-- Header dùng chung của nhóm -->
+    <header class="site-header" data-header-promotion>
+    <div class="site-header-inner">
+        <a class="site-brand" href="../index.html" aria-label="LumiFood – Trang chủ"><span class="site-brand-name">Lumi<span class="site-brand-accent">Food</span></span></a>
+        <nav class="site-navigation" id="site-navigation" aria-label="Điều hướng chính">
+            <ul class="site-nav-list">
+                <li><a href="../index.html">Trang chủ</a></li>
+                <li data-category-menu><a href="products.html">Thực đơn</a></li>
+                <li><a href="calculator.html">Tính ngân sách</a></li>
+                <li><a href="about.html">Giới thiệu</a></li>
+                <li><a href="contact.html">Liên hệ</a></li>
+                <li><a href="chinh-sach.html">Chính sách</a></li>
             </ul>
         </nav>
-    </header>
+        <div class="site-header-actions">
+            <a class="site-account" href="login.html" data-site-account><span class="site-account-icon" aria-hidden="true"></span><span class="site-account-name">Đăng ký/Đăng nhập</span></a>
+            <a class="site-cart" href="giohang.html"><span class="site-cart-icon" aria-hidden="true"></span><span class="site-cart-label">Giỏ hàng</span><span class="site-cart-count" data-cart-count>0</span></a>
+            <button class="site-menu-button" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Mở menu" hidden><span aria-hidden="true"></span></button>
+        </div>
+    </div>
+</header>
     <!-- PHẦN NỘI DUNG CHÍNH (LAYOUT 2 CỘT GIỐNG ) -->
-    <main class="checkout-wrapper">
+    <main class="checkout-wrapper" hidden>
+        <p class="checkout-back"><a href="giohang.html">← Quay lại giỏ hàng</a></p>
+        <h1 class="checkout-title">Thanh toán</h1>
         <div class="checkout-container">
            
             <!-- CỘT TRÁI: THÔNG TIN CỦA BẠN & PHƯƠNG THỨC THANH TOÁN -->
@@ -37,12 +51,8 @@
                
                 <!-- Box 1: Thông tin của bạn -->
                 <div class="checkout-box">
-                    <h2 class="checkout-heading">Thông tin của bạn</h2>
+                    <h2 class="checkout-heading">Thông tin nhận hàng</h2>
                     <form id="checkoutForm" class="checkout-form">
-                       
-                        <div class="form-row-title">
-                            <span>Đã có tài khoản? <a href="#" class="text-pink">Đăng nhập</a></span>
-                        </div>
 
 
                         <div class="form-row-2">
@@ -55,28 +65,28 @@
                                 </select>
                             </div>
                             <div class="form-group flex-grow">
-                                <input type="text" id="fullname" placeholder="Nhập họ tên của bạn" required>
+                                <input type="text" id="fullname" placeholder="Họ và tên" aria-label="Họ và tên" autocomplete="name" pattern=".*\S.*" required>
                             </div>
                             <div class="form-group">
-                                <input type="tel" id="phone" placeholder="Nhập số điện thoại" required>
+                                <input type="tel" id="phone" placeholder="Số điện thoại" aria-label="Số điện thoại" autocomplete="tel-national" pattern="0[0-9]{9}" title="Nhập số điện thoại gồm 10 chữ số, bắt đầu bằng 0" required>
                             </div>
                         </div>
 
 
                         <div class="form-group">
-                            <input type="email" id="email" placeholder="Nhập email của bạn (để nhận hóa đơn)">
+                            <input type="email" id="email" placeholder="Email (không bắt buộc)" aria-label="Email" autocomplete="email">
                         </div>
 
 
                         <div class="form-group">
-                            <input type="text" id="address" placeholder="Nhập địa chỉ nhận hàng chi tiết" required>
+                            <input type="text" id="address" placeholder="Số nhà, tên đường" aria-label="Địa chỉ nhận hàng chi tiết" autocomplete="address-line1" pattern=".*\S.*" required>
                         </div>
 
 
                         <div class="form-row-3">
-                            <input type="text" placeholder="Chọn tỉnh/thành phố">
-                            <input type="text" placeholder="Chọn quận/huyện">
-                            <input type="text" placeholder="Chọn phường/xã">
+                            <input id="city" type="text" placeholder="Chọn tỉnh/thành phố" aria-label="Tỉnh/thành phố">
+                            <input id="district" type="text" placeholder="Chọn quận/huyện" aria-label="Quận/huyện">
+                            <input id="ward" type="text" placeholder="Chọn phường/xã" aria-label="Phường/xã">
                         </div>
 
 
@@ -90,67 +100,66 @@
 
 
                 <!-- Box 2: Phương thức thanh toán -->
-                <div class="checkout-box" style="margin-top: 24px;">
-                    <h2 class="checkout-heading">Phương thức thanh toán</h2>
-                   
-                    <div class="payment-methods-list">
-                        <label class="payment-item">
-                            <input type="radio" name="payment" value="cod" checked>
-                            <div class="payment-content">
-                                <span class="payment-name">Thanh toán khi nhận hàng</span>
-                            </div>
-                        </label>
+<div class="checkout-box" style="margin-top: 24px;">
+    <h2 class="checkout-heading">Phương thức thanh toán</h2>
 
+    <div class="payment-methods-list">
 
-                   
-
-
-                        <label class="payment-item">
-                            <input type="radio" name="payment" value="vnpay">
-                            <div class="payment-content">
-                                <span class="payment-name">Ví điện tử VNPAY</span>
-                                <span class="payment-sub">Quét mã QR để thanh toán an toàn</span>
-                            </div>
-                        </label>
-                    </div>
-
-
-                    <!-- Box thông tin chuyển khoản ngân hàng nếu cần -->
-                    <div id="bankInfoBox" class="bank-info-box" style="display: none;">
-                        <p><strong>Ngân hàng:</strong> Vietcombank</p>
-                        <p><strong>Số tài khoản:</strong> 1987569519</p>
-                        <p><strong>Chủ tài khoản:</strong> LUMIFOOD</p>
-                        <p class="bank-note">* Nội dung chuyển khoản: <em>Tên + SĐT đặt hàng</em></p>
-                    </div>
-                </div>
-
-
+        <label class="payment-item">
+            <input type="radio" name="payment" value="cod" checked>
+            <div class="payment-content">
+                <span class="payment-name">Thanh toán khi nhận hàng</span>
             </div>
+        </label>
+
+        <label class="payment-item">
+            <input type="radio" name="payment" value="vnpay">
+            <div class="payment-content">
+                <span class="payment-name">Ví điện tử VNPAY</span>
+                <span class="payment-sub">Quét mã QR để thanh toán an toàn</span>
+            </div>
+        </label>
+
+    </div>
+
+    <!-- Thông tin ngân hàng và mã QR -->
+    <div id="bankInfoBox" class="bank-info-box" style="display: none;">
+
+        <p><strong>Ngân hàng:</strong> Vietcombank</p>
+        <p><strong>Số tài khoản:</strong> 1987569519</p>
+        <p><strong>Chủ tài khoản:</strong> LUMIFOOD</p>
+
+        <p class="bank-note">
+            * Nội dung chuyển khoản:
+            <em>Tên + SĐT đặt hàng</em>
+        </p>
+
+        <div class="product-image dish-img">
+            <img src="../assets/images/maqr.pjg.png"
+                 alt="Mã QR thanh toán"
+                 style="width: 220px; height: auto; display: block; margin: 15px auto;">
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ĐÓNG CỘT TRÁI -->
+</div>
 
 
             <!-- CỘT PHẢI: MÃ GIẢM GIÁ, GIỎ HÀNG & TÓM TẮT ĐƠN HÀNG -->
             <div class="checkout-right">
                
-                <!-- Box Mã giảm giá -->
-                <div class="checkout-box" style="margin-bottom: 24px;">
-                    <h2 class="checkout-heading">Mã giảm giá</h2>
-                    <div class="voucher-input-group">
-                        <input type="text" id="voucherInput" placeholder="Nhập mã giảm giá (VD: LUMIFOOD10)">
-                        <button type="button" id="applyVoucherBtn">ÁP DỤNG</button>
-                    </div>
-                    <!-- Thêm dòng này để hiện thông báo -->
-                      <div id="voucherMessage" class="voucher-message"></div>
-                </div>
-
-
                 <!-- Box Giỏ hàng của bạn -->
-                <div class="checkout-box" style="margin-bottom: 24px;">
+                <div id="cart" class="checkout-box" style="margin-bottom: 24px;">
                     <h2 class="checkout-heading">Giỏ hàng</h2>
                     <div class="promo-alert">
                         <span>⚡Freeship đơn từ 200k</span>
                     </div>
                    
-                    <!-- Sản phẩm render động từ nettoCart -->
+                    <p><a href="products.html">← Chọn thêm món</a></p>
+                    <!-- Sản phẩm được đọc từ lumiCart -->
                     <div id="checkoutItemsList" class="checkout-items-list">
                         <!-- Dữ liệu JS sẽ điền vào đây -->
                     </div>
@@ -160,7 +169,15 @@
                 <!-- Box Tóm tắt đơn hàng -->
                 <div class="checkout-box">
                     <h2 class="checkout-heading">Tóm tắt đơn hàng</h2>
-                   
+                    <form id="voucherForm" class="checkout-voucher" aria-label="Mã giảm giá">
+                        <label for="voucherInput">Mã giảm giá</label>
+                        <div class="voucher-input-group">
+                            <input type="text" id="voucherInput" placeholder="Nhập mã giảm giá" aria-describedby="voucherMessage" autocomplete="off" autocapitalize="characters" spellcheck="false">
+                            <button type="submit" id="applyVoucherBtn">Áp dụng</button>
+                            <button type="button" id="removeVoucherBtn" hidden>Bỏ mã</button>
+                        </div>
+                        <p id="voucherMessage" class="voucher-message" role="status"></p>
+                    </form>
                     <div class="summary-rows">
                         <div class="summary-row">
                             <span>Tạm tính</span>
@@ -168,18 +185,19 @@
                         </div>
                         <div class="summary-row">
                             <span>Phí giao hàng</span>
-                            <span id="shippingFee">30.000đ</span>
+                            <span id="shippingFee">0đ</span>
                         </div>
-                        <div class="summary-row" id="discountRow" style="display: none; color: #e06d82;">
-                            <span>Giảm giá voucher</span>
+                        <div class="summary-row discount-row" id="discountRow" hidden>
+                            <span id="discountLabel">Giảm giá</span>
                             <span id="discountAmount">-0đ</span>
                         </div>
                         <hr class="summary-line">
                         <div class="summary-row total-row">
                             <span>Tổng cộng</span>
-                            <span id="finalTotalPrice">30.000đ</span>
+                            <span id="finalTotalPrice">0đ</span>
                         </div>
                     </div>
+                    <p id="budgetNotice" class="budget-notice" role="status" aria-live="polite" hidden></p>
                 </div>
 
 
@@ -193,35 +211,66 @@
 
 
     <!-- THANH CỐ ĐỊNH Ở DƯỚI CÙNG () -->
-    <div class="checkout-bottom-bar">
+    <div class="checkout-bottom-bar" hidden>
         <div class="bottom-bar-content">
             <div class="bottom-price-info">
-                <span id="barTotalPrice" class="final-highlight-price">30.000đ</span>
-                <span class="saving-text">Tiết kiệm 0đ</span>
+                <span id="barTotalPrice" class="final-highlight-price">0đ</span>
+                <span class="saving-text" hidden></span>
             </div>
-            <button type="submit" form="checkoutForm" class="btn-place-order-coolmate">ĐẶT HÀNG</button>
-        </div>
-    </div>
-
-
-    <!-- Popup thành công -->
-    <div id="orderSuccessModal" class="success-modal-overlay">
-        <div class="success-modal-box">
-            <div class="success-icon">✓</div>
-            <h3>ĐẶT HÀNG THÀNH CÔNG!</h3>
-            <p>Cảm ơn bạn đã mua sắm tại <strong>LUMIFOOD</strong>. Đơn hàng của bạn đã được ghi nhận 💕</p>
-            <button id="finishOrderBtn" class="btn-finish">Về trang chủ</button>
+            <button type="submit" form="checkoutForm" class="btn-place-order-coolmate" disabled>Xác nhận đặt hàng</button>
         </div>
     </div>
  <!-- Footer dùng chung của nhóm -->
-    <div id="site-footer"></div>
+    <footer class="site-footer">
+    <div class="footer-content">
+        <div>
+            <h3><a class="site-brand" href="../index.html" aria-label="LumiFood – Trang chủ"><span class="site-brand-name">Lumi<span class="site-brand-accent">Food</span></span></a></h3>
+            <p>
+                LumiFood mang đến những món ăn ngon,
+                đa dạng và phù hợp với nhu cầu của
+                học sinh, sinh viên và người trẻ.
+            </p>
+        </div>
+
+        <div>
+            <h3>Danh mục</h3>
+            <ul>
+                <li>Cơm</li>
+                <li>Bún / Phở / Mì</li>
+                <li>Đồ uống</li>
+                <li>Ăn vặt</li>
+            </ul>
+        </div>
+
+        <div>
+            <h3>Hỗ trợ khách hàng</h3>
+            <ul>
+                <li><a href="chinh-sach.html#giao-hang">Chính sách giao hàng</a></li>
+                <li><a href="chinh-sach.html#hoan-tien">Hủy và hoàn tiền</a></li>
+                <li><a href="chinh-sach.html#bao-mat">Bảo mật thông tin</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3>Liên hệ</h3>
+            <ul>
+                <li>0963554772</li>
+                <li><a href="contact.html">Liên hệ LumiFood</a></li>
+                <li>Chùa Bộc, Hà Nội, Việt Nam</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="copyright">© 2026 LumiFood. All rights reserved.</div>
+</footer>
 
 
+    <script src="../assets/js/cart.js"></script>
+    <script src="../assets/js/budget-bridge.js"></script>
     <script src="../assets/js/thanhtoan.js"></script>
 
 
      <!-- JavaScript điều hướng chung -->
-    <script src="../assets/js/layout.js"></script>
     <script src="../assets/js/main.js"></script>
 </body>
 <!-- ================= FOOTER ================= -->
