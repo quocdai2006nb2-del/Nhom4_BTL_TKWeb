@@ -57,15 +57,19 @@ LumiFood là website dành cho sinh viên Học viện Ngân hàng và giới tr
 
 ---
 
-## III. DANH SÁCH THÀNH VIÊN & PHÂN CÔNG TỔ CHỨC
+## III. DANH SÁCH THÀNH VIÊN & PHÂN CÔNG THỰC HIỆN
 
-| STT | Họ và Tên | Mã Sinh Viên | Vai trò | Phụ trách kỹ thuật chính |
-| :---: | :--- | :---: | :--- | :--- |
-| 1 | Trịnh Quốc Đại | 27A4043282 | Quản lý Git, Deploy, Trang chủ, Thiết kế  |
-| 2 | Đoàn Thị Minh Ánh | 27A4043271 | Trang Thực đơn , Chi tiết món , `products.|
-| 3 | Nguyễn Thị Thảo Ly | 27A4043313 | Thanh toán | Giỏ hàng | Mã QR |
-| 4 | Nguyễn Thị Kim Huệ | 27A4043296 | Liên hệ | Trang Chi tiết món ăn 
-| 5 | Nguyễn Quốc Khánh | 27A4043304  | Trang Giới thiệu | Viết tài liệu Wireframe, Báo cáo PDF |
+Việc phát triển LumiFood được quản lý tập trung trên GitHub của nhóm (`quocdai2006nb2-del/BTL_TKWeb`). Nhóm phân chia công việc theo từng phân hệ giao diện và tệp xử lý nghiệp vụ, đồng thời phối hợp ghép nối và kiểm thử toàn bộ website.
+
+| STT | Thành viên (Mã sinh viên) | Công việc thực hiện | File minh chứng chính |
+| :---: | :--- | :--- | :--- |
+| 1 | **Trịnh Quốc Đại** (27A4043282) | Khởi tạo kho lưu trữ Git, cấu trúc thư mục dự án; xây dựng Trang chủ, header và footer dùng chung; định hướng hệ màu và triển khai bản chạy thử. | `index.html`, `assets/css/main.css`, `assets/css/home.css`, `assets/css/site-layout.css`, `assets/js/home-banner.js` |
+| 2 | **Đoàn Thị Minh Ánh** (27A4043271) | Xây dựng dữ liệu 30 món ăn; giao diện Thực đơn, Chi tiết món; lập trình tìm kiếm không dấu, sắp xếp giá và lọc theo ngân sách. | `pages/products.html`, `pages/product_detail.html`, `assets/js/products.js`, `assets/js/product-detail.js` |
+| 3 | **Nguyễn Thị Thảo Ly** (27A4043313) | Thiết kế và lập trình Giỏ hàng, Thanh toán; tính phí giao hàng, áp dụng mã giảm giá, hiển thị mã QR VNPAY và kiểm tra dữ liệu biểu mẫu. | `pages/giohang.html`, `pages/thanhtoan.html`, `assets/css/thanhtoan.css`, `assets/js/cart.js`, `assets/js/thanhtoan.js` |
+| 4 | **Nguyễn Thị Kim Huệ** (27A4043296) | Xây dựng trang Liên hệ; công cụ tính hạn mức ngân sách cá nhân và chia tiền bill nhóm; tham gia hoàn thiện nội dung trang Chi tiết món. | `pages/calculator.html`, `pages/contact.html`, `assets/css/calculator.css`, `assets/css/contact.css`, `assets/js/calculator.js` |
+| 5 | **Nguyễn Quốc Khánh** (27A4043304) | Xây dựng trang Giới thiệu, trang Chính sách; thiết kế wireframe; tổng hợp và biên soạn báo cáo bài tập lớn. | `pages/about.html`, `pages/chinh-sach.html`, `assets/css/about.css`, `assets/css/policy.css`, `README.md` |
+
+Phân công trên được thống nhất theo **mục 2.2 – Phân công và minh chứng** trong tài liệu báo cáo của nhóm. Các thành viên có thể phối hợp chỉnh sửa và kiểm thử các phân hệ khác khi tích hợp dự án.
 
 ---
 
